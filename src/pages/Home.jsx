@@ -13,10 +13,10 @@ function SectionFallback() {
   return <div className="section" aria-hidden="true" />
 }
 
-export default function Home() {
+export default function Home({ ready = true }) {
   return (
     <>
-      <Hero />
+      <Hero ready={ready} />
       <About />
       <Suspense fallback={<SectionFallback />}>
         <Skills />

@@ -1,5 +1,31 @@
-import { useEffect, useRef, useState } from 'react'
-import { Minus, Plus, Type } from 'lucide-react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import {
+  ChevronDown,
+  MapPin,
+  Minus,
+  Moon,
+  Plus,
+  Search,
+  Sun,
+  Sunset,
+  Type,
+} from 'lucide-react'
+import AppLauncher from '../AppLauncher/AppLauncher'
+import {
+  AokijiIceIcon,
+  ClimaRainIcon,
+  EnelDrumIcon,
+  LogPoseIcon,
+  SkyCloudIcon,
+  StrawHatIcon,
+  SunPiratesIcon,
+} from '../OnePieceIcons/OnePieceIcons'
+import { CITY_PRESETS, searchWeatherCities } from '../../hooks/useWeather'
+import {
+  applyColorEffect,
+  DEFAULT_COLOR_ID,
+  getStoredColorId,
+} from '../../utils/colorEffects'
 import {
   applyFont,
   applyFontScale,
@@ -14,53 +40,344 @@ import {
 } from '../../utils/typography'
 import styles from './TypographyControls.module.css'
 
-export default function TypographyControls() {
-  const [fontId, setFontId] = useState(DEFAULT_FONT_ID)
-  const [scale, setScale] = useState(DEFAULT_FONT_SCALE)
-  const [open, setOpen] = useState(false)
-  const panelRef = useRef(null)
+const WEATHER_ICONS = {
+  sun: SunPiratesIcon,
+  rain: ClimaRainIcon,
+  storm: EnelDrumIcon,
+  ice: AokijiIceIcon,
+  snow: AokijiIceIcon,
+  cloudy: SkyCloudIcon,
+}
 
-  useEffect(() => {
-    const nextFont = applyFont(getStoredFontId())
-    const nextScale = applyFontScale(getStoredFontScale())
-    setFontId(nextFont)
-    setScale(nextScale)
-  }, [])
+const THEME_ICONS = {
+  day: Sun,
+  evening: Sunset,
+  night: Moon,
+}
+
+function formatZonedTime(date, timeZone) {
+  const parts = new Intl.DateTimeFormat(undefined, {
+    timeZone: timeZone || undefined,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: true,
+    timeZoneName: 'short',
+  }).formatToParts(date)
+
+  const getPart = (type) => parts.find((part) => part.type === type)?.value || ''
+  return {
+    hour: getPart('hour'),
+    minute: getPart('minute'),
+    second: getPart('second'),
+    dayPeriod: getPart('dayPeriod'),
+    timeZoneName: getPart('timeZoneName'),
+    formattedDate: date.toLocaleDateString(undefined, {
+      timeZone: timeZone || undefined,
+      weekday: 'long',
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    }),
+  }
+}
+
+function CityDropdown({ weatherState }) {
+  const { weather, selectedCity, selectCity } = weatherState
+  const [query, setQuery] = useState('')
+  const [dropdownOpen, setDropdownOpen] = useState(false)
+  const [apiResults, setApiResults] = useState([])
+  const [searching, setSearching] = useState(false)
+  const comboRef = useRef(null)
+  const listRef = useRef(null)
+  const listboxId = useId()
 
   useEffect(() => {
     const onPointerDown = (event) => {
-      if (!panelRef.current?.contains(event.target)) {
-        setOpen(false)
+      if (!comboRef.current?.contains(event.target)) {
+        setDropdownOpen(false)
       }
     }
     document.addEventListener('pointerdown', onPointerDown)
     return () => document.removeEventListener('pointerdown', onPointerDown)
   }, [])
 
+  useEffect(() => {
+    const trimmed = query.trim()
+    if (trimmed.length < 2) {
+      setApiResults([])
+      setSearching(false)
+      return undefined
+    }
+
+    const controller = new AbortController()
+    const timer = setTimeout(async () => {
+      setSearching(true)
+      try {
+        const items = await searchWeatherCities(trimmed, controller.signal)
+        setApiResults(items)
+      } catch (err) {
+        if (err?.name !== 'AbortError') setApiResults([])
+      } finally {
+        setSearching(false)
+      }
+    }, 280)
+
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
+    }
+  }, [query])
+
+  const trimmedQuery = query.trim().toLowerCase()
+  const dropdownItems =
+    trimmedQuery.length >= 2
+      ? apiResults
+      : CITY_PRESETS.filter(
+          (city) => !trimmedQuery || city.name.toLowerCase().includes(trimmedQuery)
+        )
+
+  const activeCityLabel = selectedCity?.name || `${weather.city} (Auto)`
+
+  useEffect(() => {
+    if (listRef.current) {
+      listRef.current.scrollTop = 0
+    }
+  }, [query, dropdownOpen, apiResults])
+
+  const handleSelectCity = (cityObj) => {
+    selectCity(cityObj)
+    setQuery('')
+    setApiResults([])
+    setDropdownOpen(false)
+  }
+
+  return (
+    <div className={styles.combobox} ref={comboRef}>
+      <div className={styles.searchWrap}>
+        <Search size={13} strokeWidth={2} className={styles.searchIcon} aria-hidden="true" />
+        <input
+          type="text"
+          role="combobox"
+          aria-expanded={dropdownOpen}
+          aria-controls={listboxId}
+          aria-label="Search or select city"
+          className={styles.cityInput}
+          placeholder={activeCityLabel}
+          value={query}
+          onFocus={() => setDropdownOpen(true)}
+          onChange={(e) => {
+            setQuery(e.target.value)
+            setDropdownOpen(true)
+          }}
+        />
+        <button
+          type="button"
+          className={styles.chevronBtn}
+          aria-label={dropdownOpen ? 'Close city list' : 'Open city list'}
+          onClick={() => setDropdownOpen((open) => !open)}
+        >
+          <ChevronDown
+            size={14}
+            strokeWidth={2}
+            className={dropdownOpen ? styles.chevronOpen : ''}
+          />
+        </button>
+      </div>
+
+      {dropdownOpen ? (
+        <ul
+          ref={listRef}
+          id={listboxId}
+          className={styles.dropdownList}
+          role="listbox"
+          aria-label="Cities"
+        >
+          {searching ? (
+            <li className={styles.dropdownStatus}>Searching cities...</li>
+          ) : dropdownItems.length > 0 ? (
+            dropdownItems.map((item) => {
+              const isSelected =
+                (item.id === 'auto' && !selectedCity) || selectedCity?.id === item.id
+              return (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={isSelected}
+                    className={`${styles.dropdownOption} ${isSelected ? styles.dropdownSelected : ''}`}
+                    onClick={() => handleSelectCity(item)}
+                  >
+                    {item.name}
+                  </button>
+                </li>
+              )
+            })
+          ) : (
+            <li className={styles.dropdownStatus}>No matching city found</li>
+          )}
+        </ul>
+      ) : null}
+    </div>
+  )
+}
+
+function TimePopup({ timeState, weatherState }) {
+  const now = timeState?.now || new Date()
+  const theme = timeState?.theme || 'day'
+  const phaseLabel = timeState?.phaseLabel || 'Day'
+  const ThemeIcon = THEME_ICONS[theme] || Sun
+  const cityName = weatherState?.weather?.city
+
+  const { hour, minute, second, dayPeriod, timeZoneName, formattedDate } = formatZonedTime(
+    now,
+    timeState?.timeZone
+  )
+
+  return (
+    <div className={`${styles.popup} ${styles.popupAnchorBottom}`} role="dialog" aria-label="Time and city selector">
+      <div className={styles.popupHeader}>
+        <span className={styles.popupLabel}>
+          <span className={styles.liveDot} aria-hidden="true" />
+          <ThemeIcon size={13} strokeWidth={2.2} className={styles.accentIcon} aria-hidden="true" />
+          <span>{phaseLabel}</span>
+        </span>
+        {timeZoneName ? <span className={styles.badge}>{timeZoneName}</span> : null}
+      </div>
+
+      <time dateTime={now.toISOString()} className={styles.clockReadout}>
+        <span className={styles.clockMain}>
+          {hour}:{minute}
+        </span>
+        <span className={styles.clockSeconds}>:{second}</span>
+        {dayPeriod ? <span className={styles.clockPeriod}>{dayPeriod}</span> : null}
+      </time>
+
+      <p className={styles.popupSub}>
+        {cityName ? `${cityName} · ` : ''}
+        {formattedDate}
+      </p>
+
+      {weatherState ? <CityDropdown weatherState={weatherState} /> : null}
+    </div>
+  )
+}
+
+function WeatherPopup({ weatherState, timeState }) {
+  const { weather } = weatherState
+  const Icon = WEATHER_ICONS[weather.effect] || SkyCloudIcon
+  const theme = timeState?.theme || 'day'
+  const phaseLabel = timeState?.phaseLabel || 'Day'
+  const ThemeIcon = THEME_ICONS[theme] || Sun
+  const now = timeState?.now || new Date()
+  const { hour, minute, dayPeriod } = formatZonedTime(now, weather.timeZone)
+
+  return (
+    <div className={`${styles.popup} ${styles.popupAnchorBottom}`} role="dialog" aria-label="Weather and city selector">
+      <div className={styles.popupHeader}>
+        <span className={styles.popupLabel}>
+          <MapPin size={13} strokeWidth={2.2} className={styles.accentIcon} aria-hidden="true" />
+          <span>{weather.city}</span>
+        </span>
+        <span className={styles.badge}>
+          <ThemeIcon size={11} strokeWidth={2.2} aria-hidden="true" />
+          <span>{phaseLabel}</span>
+        </span>
+      </div>
+
+      <div className={styles.weatherRow}>
+        <span className={styles.weatherIconBox} aria-hidden="true">
+          <Icon size={22} strokeWidth={2} />
+        </span>
+        <div className={styles.weatherInfo}>
+          <span className={styles.weatherTemp}>
+            {weather.temperature !== null ? `${weather.temperature}°C` : '--°C'}
+          </span>
+          <span className={styles.popupSub}>
+            {weather.label} · {hour}:{minute} {dayPeriod}
+          </span>
+        </div>
+      </div>
+
+      <CityDropdown weatherState={weatherState} />
+    </div>
+  )
+}
+
+export default function TypographyControls({ timeState, weatherState }) {
+  const [fontId, setFontId] = useState(DEFAULT_FONT_ID)
+  const [scale, setScale] = useState(DEFAULT_FONT_SCALE)
+  const [colorId, setColorId] = useState(DEFAULT_COLOR_ID)
+  const [openMenu, setOpenMenu] = useState(null)
+  const [launcherOpen, setLauncherOpen] = useState(false)
+  const panelRef = useRef(null)
+
+  const closeLauncher = useCallback(() => setLauncherOpen(false), [])
+
+  useEffect(() => {
+    const nextFont = applyFont(getStoredFontId())
+    const nextScale = applyFontScale(getStoredFontScale())
+    const nextColor = applyColorEffect(getStoredColorId())
+    setFontId(nextFont)
+    setScale(nextScale)
+    setColorId(nextColor)
+  }, [])
+
+  const selectColor = (id) => {
+    setColorId(applyColorEffect(id))
+  }
+
+  useEffect(() => {
+    const onPointerDown = (event) => {
+      if (!panelRef.current?.contains(event.target)) {
+        setOpenMenu(null)
+      }
+    }
+    const onKeyDown = (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setOpenMenu(null)
+        setLauncherOpen((value) => !value)
+      }
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [])
+
+  const toggleMenu = (menuName) => {
+    setOpenMenu((current) => (current === menuName ? null : menuName))
+  }
+
   const selectFont = (id) => {
     setFontId(applyFont(id))
-    setOpen(false)
+    setOpenMenu(null)
   }
 
   const bumpScale = (delta) => {
     setScale((current) => applyFontScale(current + delta))
   }
 
+  const WeatherIcon = WEATHER_ICONS[weatherState?.weather?.effect] || SkyCloudIcon
+
   return (
     <div className={styles.panel} ref={panelRef}>
       <div className={styles.group}>
         <button
           type="button"
-          className={`${styles.iconBtn} ${open ? styles.active : ''}`}
+          className={`${styles.iconBtn} ${openMenu === 'font' ? styles.active : ''}`}
           aria-label="Change font"
-          aria-expanded={open}
+          aria-expanded={openMenu === 'font'}
           title="Change font"
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => toggleMenu('font')}
         >
           <Type size={18} strokeWidth={2} />
         </button>
 
-        {open ? (
+        {openMenu === 'font' ? (
           <ul className={styles.menu} role="listbox" aria-label="Font options">
             {FONTS.map((font) => (
               <li key={font.id}>
@@ -101,6 +418,65 @@ export default function TypographyControls() {
       >
         <Minus size={18} strokeWidth={2} />
       </button>
+
+      {timeState ? (
+        <div className={styles.group}>
+          <button
+            type="button"
+            className={`${styles.iconBtn} ${openMenu === 'time' ? styles.active : ''}`}
+            aria-label="Show time and city selector"
+            aria-expanded={openMenu === 'time'}
+            title="Log Pose · Time & City"
+            onClick={() => toggleMenu('time')}
+          >
+            <LogPoseIcon size={19} />
+          </button>
+
+          {openMenu === 'time' ? (
+            <TimePopup timeState={timeState} weatherState={weatherState} />
+          ) : null}
+        </div>
+      ) : null}
+
+      {weatherState ? (
+        <div className={styles.group}>
+          <button
+            type="button"
+            className={`${styles.iconBtn} ${openMenu === 'weather' ? styles.active : ''}`}
+            aria-label="Show weather and city selector"
+            aria-expanded={openMenu === 'weather'}
+            title="Weather & City"
+            onClick={() => toggleMenu('weather')}
+          >
+            <WeatherIcon size={18} strokeWidth={2} />
+          </button>
+
+          {openMenu === 'weather' ? (
+            <WeatherPopup weatherState={weatherState} timeState={timeState} />
+          ) : null}
+        </div>
+      ) : null}
+
+      <button
+        type="button"
+        className={`${styles.iconBtn} ${styles.launcherBtn} ${launcherOpen ? styles.active : ''}`}
+        aria-label="Open quick navigation launcher"
+        aria-expanded={launcherOpen}
+        title="Straw Hat Launcher (Ctrl+K)"
+        onClick={() => {
+          setOpenMenu(null)
+          setLauncherOpen((value) => !value)
+        }}
+      >
+        <StrawHatIcon size={20} />
+      </button>
+
+      <AppLauncher
+        open={launcherOpen}
+        onClose={closeLauncher}
+        colorId={colorId}
+        onSelectColor={selectColor}
+      />
     </div>
   )
 }

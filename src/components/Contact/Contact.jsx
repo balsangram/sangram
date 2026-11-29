@@ -20,7 +20,7 @@ export default function Contact() {
   const [toast, setToast] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const ref = useInView();
+  const ref = useInView({ staggerSelector: '[data-reveal]', staggerDelay: 70 });
 
   useEffect(() => {
     if (!toast) return undefined;
@@ -101,17 +101,18 @@ export default function Contact() {
 
         <div ref={ref} className={`reveal ${styles.layout}`}>
           <div className={styles.info}>
-            <h3>Direct channels</h3>
+            <h3 data-reveal>Direct channels</h3>
 
-            <a href={`mailto:${contactInfo.email}`}>
+            <a data-reveal href={`mailto:${contactInfo.email}`}>
               {contactInfo.email}
             </a>
 
-            <a href={`tel:${contactInfo.phone.replace(/\s/g, "")}`}>
+            <a data-reveal href={`tel:${contactInfo.phone.replace(/\s/g, "")}`}>
               {contactInfo.phone}
             </a>
 
             <a
+              data-reveal
               href={contactInfo.github}
               target="_blank"
               rel="noreferrer"
@@ -120,6 +121,7 @@ export default function Contact() {
             </a>
 
             <a
+              data-reveal
               href={contactInfo.linkedin}
               target="_blank"
               rel="noreferrer"
@@ -127,11 +129,13 @@ export default function Contact() {
               LinkedIn Profile
             </a>
 
-            <SocialLinks className={styles.social} />
+            <div data-reveal>
+              <SocialLinks className={styles.social} />
+            </div>
           </div>
 
           <form className={styles.form} onSubmit={onSubmit}>
-            <label>
+            <label data-reveal>
               Name
               <input
                 name="name"
@@ -141,7 +145,7 @@ export default function Contact() {
               />
             </label>
 
-            <label>
+            <label data-reveal>
               Email
               <input
                 type="email"
@@ -152,7 +156,7 @@ export default function Contact() {
               />
             </label>
 
-            <label>
+            <label data-reveal>
               Message
               <textarea
                 rows="5"
@@ -163,9 +167,11 @@ export default function Contact() {
               />
             </label>
 
-            <Button type="submit" disabled={loading}>
-              {loading ? "Sending..." : "Send Message"}
-            </Button>
+            <div data-reveal>
+              <Button type="submit" disabled={loading}>
+                {loading ? "Sending..." : "Send Message"}
+              </Button>
+            </div>
           </form>
         </div>
       </div>

@@ -19,16 +19,21 @@
   height: 42px;
   color: var(--primary);
   background: var(--background-pure);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: 2px 2px 0 var(--line);
   transition:
     color var(--transition-fast),
     background var(--transition-fast),
-    border-color var(--transition-fast);
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .iconBtn:hover:not(:disabled) {
   color: var(--accent);
-  border-color: var(--accent-border);
+  border-color: var(--accent);
+  box-shadow: 3px 3px 0 var(--accent-border);
+  transform: translate(-1px, -1px);
 }
 
 .iconBtn:disabled {
@@ -41,15 +46,253 @@
   border-color: var(--accent);
 }
 
-.menu {
+.launcherBtn {
+  margin-top: 0.25rem;
+  color: var(--accent);
+  border-color: var(--accent-border);
+  background: var(--accent-muted);
+}
+
+.launcherBtn:hover:not(:disabled) {
+  background: var(--background-pure);
+  border-color: var(--accent);
+}
+
+.menu,
+.popup {
   position: absolute;
   top: 0;
   right: calc(100% + 0.55rem);
-  min-width: 160px;
-  padding: 0.4rem;
   background: var(--background-pure);
   border: 1px solid var(--line);
-  box-shadow: 0 12px 32px rgba(17, 17, 17, 0.08);
+  box-shadow: 0 12px 32px rgba(17, 17, 17, 0.12);
+}
+
+.menu {
+  min-width: 160px;
+  padding: 0.4rem;
+}
+
+.popup {
+  display: grid;
+  gap: 0.65rem;
+  width: 272px;
+  max-height: calc(100vh - var(--nav-height) - 2rem);
+  overflow-y: auto;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--accent);
+}
+
+.popupAnchorBottom {
+  top: auto;
+  bottom: 0;
+}
+
+.popupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.popupLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.liveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.accentIcon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 0.12rem 0.38rem;
+  background: var(--accent-muted);
+}
+
+.clockReadout {
+  display: flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+
+.clockMain {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--primary);
+}
+
+.clockSeconds {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-left: 0.05rem;
+}
+
+.clockPeriod {
+  margin-left: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.popupSub {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--secondary);
+}
+
+.weatherRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.weatherIconBox {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--accent-muted);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.weatherInfo {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.weatherTemp {
+  font-size: 1.45rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  color: var(--primary);
+}
+
+.combobox {
+  position: relative;
+}
+
+.searchWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.55rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.cityInput {
+  width: 100%;
+  padding: 0.45rem 1.85rem 0.45rem 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--background);
+  color: var(--primary);
+  font: inherit;
+  font-size: 0.78rem;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.cityInput:focus {
+  border-color: var(--accent);
+}
+
+.cityInput::placeholder {
+  color: var(--primary);
+  opacity: 0.78;
+}
+
+.chevronBtn {
+  position: absolute;
+  right: 0.25rem;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--muted);
+  transition: color var(--transition-fast);
+}
+
+.chevronBtn:hover {
+  color: var(--accent);
+}
+
+.chevronBtn svg {
+  transition: transform var(--transition-fast);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.dropdownList {
+  margin-top: 0.35rem;
+  max-height: 175px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  background: var(--background);
+}
+
+.dropdownStatus {
+  padding: 0.5rem 0.6rem;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.dropdownOption {
+  width: 100%;
+  padding: 0.48rem 0.6rem;
+  text-align: left;
+  font-size: 0.78rem;
+  color: var(--primary);
+  border-bottom: 1px solid var(--line);
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.dropdownList li:last-child .dropdownOption {
+  border-bottom: none;
+}
+
+.dropdownOption:hover,
+.dropdownSelected {
+  background: var(--accent-muted);
+  color: var(--accent);
 }
 
 .option {
@@ -75,7 +318,8 @@
     transform: none;
   }
 
-  .menu {
+  .menu,
+  .popup {
     top: auto;
     bottom: 0;
   }

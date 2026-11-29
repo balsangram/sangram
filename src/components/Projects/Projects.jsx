@@ -4,7 +4,7 @@ import useInView from '../../utils/useInView'
 import styles from './Projects.module.css'
 
 export default function Projects() {
-  const ref = useInView()
+  const ref = useInView({ staggerChildren: true, staggerDelay: 120, fromY: 20 })
 
   return (
     <section id="projects" className={`section ${styles.section}`}>

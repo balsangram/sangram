@@ -14,17 +14,22 @@
   height: 42px;
   color: var(--primary);
   background: var(--background-pure);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: 2px 2px 0 var(--line);
   transition:
     color var(--transition-fast),
     background var(--transition-fast),
     border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
     opacity var(--transition-fast);
 }
 
 .iconBtn:hover {
   color: var(--accent);
-  border-color: var(--accent-border);
+  border-color: var(--accent);
+  box-shadow: 3px 3px 0 var(--accent-border);
+  transform: translate(-1px, -1px);
 }
 
 @media (max-width: 640px) {

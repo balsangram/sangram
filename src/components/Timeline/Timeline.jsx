@@ -2,12 +2,12 @@ import useInView from '../../utils/useInView'
 import styles from './Timeline.module.css'
 
 export default function Timeline({ items }) {
-  const ref = useInView()
+  const ref = useInView({ staggerSelector: '[data-reveal]', staggerDelay: 120, fromX: -18, fromY: 18 })
 
   return (
     <ol ref={ref} className={`reveal ${styles.timeline}`}>
       {items.map((item, index) => (
-        <li key={`${item.company}-${item.role}`} className={styles.item}>
+        <li key={`${item.company}-${item.role}`} data-reveal className={styles.item}>
           <div className={styles.index}>
             /{String(index + 1).padStart(2, '0')}
           </div>

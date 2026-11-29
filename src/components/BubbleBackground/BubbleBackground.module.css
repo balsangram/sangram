@@ -4,15 +4,95 @@
   z-index: var(--z-bg);
   overflow: hidden;
   pointer-events: none;
-  background: #ffffff;
+  background: linear-gradient(180deg, #d7ecff 0%, #eef6ff 42%, #ffffff 85%);
+  transition: background 0.8s ease;
+}
+
+.parallaxSky {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, calc(var(--scroll-p, 0) * -48px), 0);
+  will-change: transform;
+}
+
+.stageEvening {
+  background:
+    radial-gradient(circle at 80% 18%, rgba(251, 146, 60, 0.34), rgba(244, 114, 182, 0.14) 44%, transparent 74%),
+    linear-gradient(180deg, #f3c8b8 0%, #f9decb 44%, #fdf6ee 90%);
+}
+
+.stageNight {
+  background:
+    radial-gradient(circle at 80% 16%, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.08) 45%, transparent 72%),
+    linear-gradient(180deg, #060a19 0%, #0d1630 52%, #131f3d 100%);
+}
+
+.stageSun {
+  background:
+    radial-gradient(circle at 84% 14%, rgba(255, 206, 84, 0.38), rgba(147, 197, 253, 0.16) 44%, transparent 72%),
+    linear-gradient(180deg, #cbe6ff 0%, #edf6ff 48%, #ffffff 88%);
+}
+
+.stageEvening.stageSun {
+  background:
+    radial-gradient(circle at 82% 20%, rgba(249, 115, 22, 0.38), rgba(251, 146, 60, 0.18) 46%, transparent 74%),
+    linear-gradient(180deg, #f6c4a8 0%, #fce0ca 52%, #fdf6ee 92%);
+}
+
+.stageRain {
+  background:
+    linear-gradient(180deg, #c2d7ec 0%, #dfebf7 48%, #f8fbff 92%);
+}
+
+.stageEvening.stageRain {
+  background:
+    linear-gradient(180deg, #c8b6cc 0%, #e5d4d5 52%, #f8ede4 92%);
+}
+
+.stageNight.stageRain {
+  background:
+    linear-gradient(180deg, #060b18 0%, #0f1b33 58%, #162644 100%);
+}
+
+.stageStorm {
+  background:
+    linear-gradient(180deg, #98adc6 0%, #c6d5e6 50%, #eef3f8 94%);
+}
+
+.stageEvening.stageStorm {
+  background:
+    linear-gradient(180deg, #9b8da6 0%, #cbbec8 52%, #f3e6dc 94%);
+}
+
+.stageNight.stageStorm {
+  background:
+    linear-gradient(180deg, #040711 0%, #0a1226 58%, #131e3a 100%);
+}
+
+.stageIce {
+  background:
+    radial-gradient(circle at 22% 15%, rgba(186, 230, 253, 0.45), transparent 55%),
+    linear-gradient(180deg, #cce8fb 0%, #e8f5ff 50%, #ffffff 90%);
+}
+
+.stageEvening.stageIce {
+  background:
+    linear-gradient(180deg, #cad8eb 0%, #e7e2eb 54%, #f8f2ee 92%);
+}
+
+.stageNight.stageIce {
+  background:
+    radial-gradient(circle at 75% 15%, rgba(125, 211, 252, 0.2), transparent 52%),
+    linear-gradient(180deg, #071224 0%, #0f213b 58%, #182f4f 100%);
 }
 
 .blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.4;
+  filter: blur(75px);
+  opacity: 0.45;
   animation: blobMove 22s ease-in-out infinite;
+  transition: background 0.8s ease, opacity 0.8s ease;
 }
 
 .blobOne {
@@ -41,55 +121,667 @@
   animation-duration: 30s;
 }
 
-.cloud {
+.stageSun .blobOne {
+  background: rgba(255, 214, 110, 0.44);
+}
+
+.stageSun .blobTwo {
+  background: rgba(255, 176, 84, 0.36);
+}
+
+.stageRain .blobOne,
+.stageRain .blobTwo {
+  background: rgba(145, 180, 214, 0.42);
+}
+
+.stageStorm .blobOne,
+.stageStorm .blobTwo,
+.stageStorm .blobThree {
+  background: rgba(105, 124, 148, 0.4);
+}
+
+.stageIce .blobOne,
+.stageIce .blobTwo {
+  background: rgba(147, 210, 245, 0.45);
+}
+
+.stageNight .blob {
+  opacity: 0.55;
+}
+
+/* Anime Night Stars, Cross Sparkles & Shooting Stars */
+.starField {
   position: absolute;
-  left: -35%;
-  width: 180px;
-  height: 58px;
-  border-radius: 100px;
-  background: rgba(220, 228, 235, 0.55);
-  filter: blur(0.5px);
-  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.04);
-  transform: scale(var(--scale, 1));
+  inset: 0;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(241, 245, 249, 0.92);
+  box-shadow: 0 0 8px rgba(186, 230, 253, 0.75);
+  animation: starTwinkle ease-in-out infinite;
+}
+
+.crossStar {
+  position: absolute;
+  color: #e0f2fe;
+  filter: drop-shadow(0 0 6px rgba(125, 211, 252, 0.85));
+}
+
+.shootingStar {
+  position: absolute;
+  top: 12%;
+  right: 22%;
+  width: 110px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(125, 211, 252, 0.45), transparent);
+  filter: drop-shadow(0 0 6px rgba(186, 230, 253, 0.9));
+  transform: rotate(-24deg);
+  opacity: 0;
+  animation: shootingStar 7s ease-in-out infinite 1.5s;
+}
+
+.shootingStarTwo {
+  top: 22%;
+  right: 52%;
+  width: 85px;
+  animation-delay: 5s;
+}
+
+.moonRig {
+  position: absolute;
+  top: 4.5rem;
+  right: 7%;
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+}
+
+.moonGlow {
+  position: absolute;
+  inset: -44px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgba(186, 230, 253, 0.36) 0%,
+      rgba(129, 140, 248, 0.16) 50%,
+      transparent 74%);
+  animation: sunPulse 5s ease-in-out infinite;
+}
+
+.moonSvg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 22px rgba(186, 230, 253, 0.45));
+}
+
+.moonOuterRing {
+  stroke: rgba(186, 230, 253, 0.35);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+}
+
+.moonDisc {
+  fill: #e0f2fe;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 2;
+}
+
+.moonCrater {
+  fill: rgba(147, 197, 253, 0.45);
+}
+
+/* Sun Pirates Flame-Sun & Lens Flare */
+.sunBeams {
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 740px;
+  height: 740px;
+  background: conic-gradient(from 195deg at 78% 18%,
+      transparent 0deg,
+      rgba(255, 214, 102, 0.22) 12deg,
+      transparent 24deg,
+      rgba(255, 236, 179, 0.16) 40deg,
+      transparent 56deg,
+      rgba(255, 200, 72, 0.18) 72deg,
+      transparent 92deg);
+  filter: blur(14px);
+  animation: sunPulse 6s ease-in-out infinite;
+}
+
+.sunBeamsEvening {
+  background: conic-gradient(from 195deg at 78% 22%,
+      transparent 0deg,
+      rgba(251, 146, 60, 0.24) 16deg,
+      transparent 30deg,
+      rgba(244, 114, 182, 0.14) 48deg,
+      transparent 68deg);
+}
+
+.sunRig {
+  position: absolute;
+  top: 4rem;
+  right: 6%;
+  width: 186px;
+  height: 186px;
+  display: grid;
+  place-items: center;
+}
+
+.sunGlow {
+  position: absolute;
+  inset: -44px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgba(251, 191, 36, 0.48) 0%,
+      rgba(245, 158, 11, 0.24) 48%,
+      transparent 74%);
+  animation: sunPulse 4.5s ease-in-out infinite;
+}
+
+.sunRotateWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.sunSvg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 22px rgba(245, 158, 11, 0.42));
+}
+
+.sunFlameFill,
+.sunRingOuter,
+.sunInnerCore {
+  fill: #b91c1c;
+  transition: fill 0.6s ease;
+}
+
+.sunGapRing {
+  fill: #fbbf24;
+  opacity: 0.92;
+}
+
+.lensFlare {
+  position: absolute;
+  left: -46px;
+  bottom: -24px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 230, 150, 0.48);
+  background: radial-gradient(circle, rgba(255, 245, 200, 0.35), transparent 70%);
+}
+
+.sunEvening {
+  top: 5.5rem;
+}
+
+.sunEvening .sunGlow {
+  background: radial-gradient(circle,
+      rgba(249, 115, 22, 0.52) 0%,
+      rgba(244, 114, 182, 0.22) 50%,
+      transparent 75%);
+}
+
+.sunEvening .sunFlameFill,
+.sunEvening .sunRingOuter,
+.sunEvening .sunInnerCore {
+  fill: #991b1b;
+}
+
+.sunEvening .sunGapRing {
+  fill: #fb923c;
+}
+
+/* Enel Thunder Drums (Storm) */
+.enelDrums {
+  position: absolute;
+  top: 3.5rem;
+  right: 6%;
+  width: 220px;
+  height: 185px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.45));
+}
+
+.enelArc {
+  stroke: rgba(250, 204, 21, 0.55);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+}
+
+.drumCircle {
+  fill: rgba(30, 41, 59, 0.82);
+  stroke: #facc15;
+  stroke-width: 2.5;
+}
+
+.tomoeMark {
+  fill: #38bdf8;
+}
+
+/* Nami Rain Tempo Orb */
+.rainTempo {
+  position: absolute;
+  top: 4.5rem;
+  right: 8%;
+  width: 150px;
+  height: 112px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.35));
+}
+
+.tempoBubble {
+  fill: rgba(147, 197, 253, 0.35);
+  stroke: rgba(59, 130, 246, 0.65);
+  stroke-width: 2;
+}
+
+.tempoCloud {
+  fill: rgba(255, 255, 255, 0.85);
+}
+
+.tempoRing {
+  stroke: rgba(59, 130, 246, 0.6);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+/* Cel-Shaded Anime Clouds */
+.cloudWrap {
+  position: absolute;
+  left: -38%;
   animation-name: cloudFloat;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
 
-.cloud::before,
-.cloud::after {
-  content: '';
+.cloud {
+  display: block;
+  width: 240px;
+  height: 100px;
+  transform: scale(var(--scale, 1));
+}
+
+.cloudShadow {
+  fill: rgba(164, 194, 228, 0.65);
+  transition: fill 0.6s ease;
+}
+
+.cloudMid {
+  fill: rgba(235, 245, 255, 0.92);
+  transition: fill 0.6s ease;
+}
+
+.cloudHighlight {
+  fill: rgba(255, 255, 255, 0.98);
+  transition: fill 0.6s ease;
+}
+
+.stageEvening .cloudShadow {
+  fill: rgba(196, 134, 154, 0.58);
+}
+
+.stageEvening .cloudMid {
+  fill: rgba(253, 214, 192, 0.88);
+}
+
+.stageEvening .cloudHighlight {
+  fill: rgba(255, 238, 214, 0.96);
+}
+
+.stageNight .cloudShadow {
+  fill: rgba(15, 23, 42, 0.85);
+}
+
+.stageNight .cloudMid {
+  fill: rgba(30, 44, 74, 0.88);
+}
+
+.stageNight .cloudHighlight {
+  fill: rgba(71, 98, 145, 0.72);
+}
+
+.cloudRain .cloudShadow {
+  fill: rgba(120, 148, 180, 0.72);
+}
+
+.cloudRain .cloudMid {
+  fill: rgba(182, 202, 226, 0.88);
+}
+
+.cloudRain .cloudHighlight {
+  fill: rgba(218, 232, 246, 0.92);
+}
+
+.cloudStorm .cloudShadow {
+  fill: rgba(68, 84, 108, 0.86);
+}
+
+.cloudStorm .cloudMid {
+  fill: rgba(108, 126, 152, 0.88);
+}
+
+.cloudStorm .cloudHighlight {
+  fill: rgba(156, 174, 198, 0.82);
+}
+
+.stageNight .cloudStorm .cloudShadow {
+  fill: rgba(8, 13, 26, 0.92);
+}
+
+.stageNight .cloudStorm .cloudMid {
+  fill: rgba(22, 33, 56, 0.9);
+}
+
+.stageNight .cloudStorm .cloudHighlight {
+  fill: rgba(56, 78, 118, 0.7);
+}
+
+.cloudIce .cloudShadow {
+  fill: rgba(158, 202, 236, 0.7);
+}
+
+.cloudIce .cloudMid {
+  fill: rgba(230, 246, 255, 0.94);
+}
+
+/* Rain & Storm Rain */
+.rainLayer {
   position: absolute;
-  background: inherit;
-  border-radius: 50%;
+  inset: -40px -10vw 0;
+  transform: skewX(-11deg);
 }
 
-.cloud::before {
-  width: 74px;
-  height: 74px;
-  top: -38px;
-  left: 28px;
+.rainStorm {
+  transform: skewX(-17deg);
 }
 
-.cloud::after {
-  width: 96px;
+.raindrop {
+  position: absolute;
+  top: -30px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg,
+      transparent 0%,
+      rgba(96, 165, 250, 0.55) 55%,
+      rgba(255, 255, 255, 0.92) 100%);
+  animation-name: rainFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.stageNight .raindrop {
+  background: linear-gradient(180deg,
+      transparent 0%,
+      rgba(125, 211, 252, 0.42) 55%,
+      rgba(224, 242, 254, 0.88) 100%);
+}
+
+.rainStorm .raindrop {
+  width: 2.2px;
+  background: linear-gradient(180deg,
+      transparent 0%,
+      rgba(59, 130, 246, 0.6) 50%,
+      rgba(219, 234, 254, 0.95) 100%);
+}
+
+/* Storm Lightning (driven by Anime.js) */
+.lightningFlash {
+  position: absolute;
+  inset: 0;
+  background: rgba(224, 242, 254, 0.78);
+  opacity: 0;
+}
+
+.stageNight .lightningFlash {
+  background: rgba(191, 219, 254, 0.42);
+}
+
+.bolt {
+  position: absolute;
+  top: 4.5rem;
+  width: 68px;
+  height: 124px;
+  opacity: 0;
+  filter: drop-shadow(0 0 18px rgba(125, 211, 252, 0.95));
+}
+
+.boltFill {
+  fill: #fef08a;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.boltOne {
+  right: 16%;
+}
+
+.boltTwo {
+  left: 18%;
+  top: 6rem;
+  width: 52px;
   height: 96px;
-  top: -50px;
-  left: 72px;
+}
+
+/* Ice & Snow Fall */
+.iceLayer {
+  position: absolute;
+  inset: -20px 0 0;
+}
+
+.iceFlake,
+.iceCrystal {
+  position: absolute;
+  top: -20px;
+  animation-name: iceFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.iceFlake {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff, rgba(165, 216, 248, 0.95));
+  box-shadow:
+    0 0 10px rgba(125, 211, 252, 0.65),
+    0 1px 3px rgba(15, 23, 42, 0.14);
+}
+
+.iceCrystal {
+  border-radius: 1px;
+  background: linear-gradient(135deg, #ffffff 0%, #93c5fd 60%, #3b82f6 100%);
+  box-shadow:
+    0 0 12px rgba(96, 165, 250, 0.75),
+    0 1px 3px rgba(15, 23, 42, 0.16);
+  transform: rotate(45deg);
+  animation-name: iceCrystalFall;
+}
+
+.stageNight .iceFlake {
+  background: rgba(241, 245, 249, 0.96);
+  box-shadow: 0 0 12px rgba(186, 230, 253, 0.85);
+}
+
+.stageNight .iceCrystal {
+  background: linear-gradient(135deg, #ffffff 0%, #bae6fd 100%);
+  box-shadow: 0 0 14px rgba(125, 211, 252, 0.9);
+}
+
+/* One Piece Manga Wind Streaks & Grand Line Ocean Horizon */
+.windLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.windSpiral {
+  position: absolute;
+  left: -24vw;
+  width: 210px;
+  height: 62px;
+  opacity: 0;
+}
+
+.windPath,
+.windPathSub {
+  stroke: rgba(13, 148, 136, 0.42);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.windPathSub {
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+
+.stageEvening .windPath,
+.stageEvening .windPathSub {
+  stroke: rgba(249, 115, 22, 0.48);
+}
+
+.stageNight .windPath,
+.stageNight .windPathSub {
+  stroke: rgba(45, 212, 191, 0.48);
 }
 
 @keyframes cloudFloat {
   from {
     translate: 0 0;
   }
+
   to {
-    translate: 150vw 0;
+    translate: 155vw 0;
+  }
+}
+
+@keyframes starTwinkle {
+
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes shootingStar {
+
+  0%,
+  82%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-24deg);
+  }
+
+  84% {
+    opacity: 1;
+  }
+
+  92% {
+    opacity: 0;
+    transform: translate3d(-240px, 110px, 0) rotate(-24deg);
+  }
+}
+
+@keyframes sunPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.82;
+  }
+
+  50% {
+    transform: scale(1.09);
+    opacity: 1;
+  }
+}
+
+@keyframes rainFall {
+  from {
+    transform: translateY(-40px);
+  }
+
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+@keyframes iceFall {
+  0% {
+    transform: translate3d(0, -20px, 0);
+  }
+
+  50% {
+    transform: translate3d(26px, 52vh, 0);
+  }
+
+  100% {
+    transform: translate3d(-14px, 108vh, 0);
+  }
+}
+
+@keyframes iceCrystalFall {
+  0% {
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(-22px, 52vh, 0) rotate(180deg);
+  }
+
+  100% {
+    transform: translate3d(16px, 108vh, 0) rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+
+  .sunRig,
+  .moonRig {
+    top: 4.5rem;
+    right: -0.5rem;
+    width: 128px;
+    height: 128px;
+  }
+
+  .enelDrums {
+    top: 4rem;
+    right: -0.5rem;
+    width: 150px;
+    height: 130px;
+  }
+
+  .rainTempo {
+    top: 4.5rem;
+    right: 0;
+    width: 112px;
+    height: 88px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cloud,
-  .blob {
+
+  .cloudWrap,
+  .blob,
+  .star,
+  .shootingStar,
+  .sunBeams,
+  .sunGlow,
+  .moonGlow,
+  .raindrop,
+  .iceFlake,
+  .iceCrystal {
     animation: none;
   }
 }

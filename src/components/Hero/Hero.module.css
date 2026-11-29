@@ -12,9 +12,41 @@
 }
 
 .copy {
+  position: relative;
   width: 100%;
   text-align: left;
-  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animeBurst {
+  position: absolute;
+  top: 1.5rem;
+  left: 3rem;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 24px var(--glow);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.animeSlash {
+  position: absolute;
+  top: 4.5rem;
+  left: -2rem;
+  width: min(520px, 88%);
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), #f59e0b, transparent);
+  transform: rotate(-4deg);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.animeSlashTwo {
+  top: 6.2rem;
+  width: min(400px, 72%);
+  background: linear-gradient(90deg, var(--hero-name), transparent);
 }
 
 .hello {
@@ -35,6 +67,11 @@
   letter-spacing: -0.035em;
   color: var(--primary);
   margin-bottom: var(--spacing-md);
+}
+
+.heroName {
+  color: var(--hero-name);
+  margin-left: 20px;
 }
 
 .glassName {

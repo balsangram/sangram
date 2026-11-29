@@ -4,7 +4,7 @@ import useInView from '../../utils/useInView'
 import styles from './Education.module.css'
 
 export default function Education() {
-  const ref = useInView()
+  const ref = useInView({ staggerChildren: true, staggerDelay: 120, fromX: -16 })
 
   return (
     <section id="education" className="section">

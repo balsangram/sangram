@@ -2,7 +2,7 @@ import styles from './SectionTitle.module.css'
 import useInView from '../../utils/useInView'
 
 export default function SectionTitle({ eyebrow, title, description }) {
-  const ref = useInView()
+  const ref = useInView({ staggerChildren: true, staggerDelay: 85, fromY: 20 })
 
   return (
     <div ref={ref} className={`reveal ${styles.wrap}`}>

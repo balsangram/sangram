@@ -5,7 +5,7 @@
   height: var(--nav-height);
   display: flex;
   align-items: center;
-  background: rgba(250, 252, 255, 0.82);
+  background: var(--nav-bg);
   border-bottom: 1px solid transparent;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -45,6 +45,7 @@
 }
 
 .nav > a:not(.resume) {
+  position: relative;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -53,8 +54,38 @@
   transition: color var(--transition-fast);
 }
 
-.nav > a:not(.resume):hover {
+.nav > a:not(.resume)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--transition-fast);
+}
+
+.nav > a:not(.resume):hover,
+.nav > a.navActive:not(.resume) {
   color: var(--primary);
+}
+
+.nav > a.navActive:not(.resume)::after {
+  transform: scaleX(1);
+}
+
+.scrollProgress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+  box-shadow: 0 0 10px var(--glow);
+  transform-origin: left center;
+  pointer-events: none;
 }
 
 .resume {

@@ -4,7 +4,7 @@ import useInView from '../../utils/useInView'
 import styles from './Achievements.module.css'
 
 export default function Achievements() {
-  const ref = useInView()
+  const ref = useInView({ staggerSelector: 'li', staggerDelay: 90 })
 
   return (
     <section id="achievements" className="section">

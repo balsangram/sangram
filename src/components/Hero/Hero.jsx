@@ -1,12 +1,52 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createScope, createTimeline, stagger } from 'animejs'
 import Button from '../Button/Button'
 import { typingRoles } from '../../utils/data'
 import styles from './Hero.module.css'
 
-export default function Hero() {
+export default function Hero({ ready = true }) {
   const [roleIndex, setRoleIndex] = useState(0)
   const [text, setText] = useState('')
   const [deleting, setDeleting] = useState(false)
+  const copyRef = useRef(null)
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!ready || reduceMotion || !copyRef.current) return undefined
+
+    const scope = createScope({ root: copyRef }).add(() => {
+      createTimeline()
+        .add('[data-anime="hero-burst"]', {
+          scale: [0.35, 1.9],
+          opacity: [0.6, 0],
+          duration: 900,
+          ease: 'outExpo',
+        })
+        .add('[data-anime="hero-slash"]', {
+          scaleX: [0, 1],
+          opacity: [0, 0.8, 0],
+          duration: 700,
+          delay: stagger(70),
+          ease: 'outExpo',
+        }, 40)
+        .add('[data-anime="hero-title"]', {
+          scale: [1.14, 1],
+          translateX: [-26, 0],
+          opacity: [0, 1],
+          duration: 720,
+          ease: 'outBack(1.35)',
+        }, 60)
+        .add('[data-anime="hero-item"]', {
+          translateY: [24, 0],
+          opacity: [0, 1],
+          duration: 680,
+          delay: stagger(85),
+          ease: 'outExpo',
+        }, 180)
+    })
+
+    return () => scope.revert()
+  }, [ready])
 
   useEffect(() => {
     const current = typingRoles[roleIndex]
@@ -36,23 +76,34 @@ export default function Hero() {
   return (
     <section id="home" className={styles.hero}>
       <div className={`container ${styles.layout}`}>
-        <div className={styles.copy}>
-          <p className={styles.hello}>Hello,</p>
-          <h1 className={styles.title}>
+        <div ref={copyRef} className={styles.copy}>
+          <span data-anime="hero-burst" className={styles.animeBurst} aria-hidden="true" />
+          <span data-anime="hero-slash" className={styles.animeSlash} aria-hidden="true" />
+          <span
+            data-anime="hero-slash"
+            className={`${styles.animeSlash} ${styles.animeSlashTwo}`}
+            aria-hidden="true"
+          />
+
+          <p data-anime="hero-item" className={styles.hello}>
+            Hello,
+          </p>
+          <h1 data-anime="hero-title" className={styles.title}>
             I&apos;m
-            {/* <span className={styles.glassName}> */}
-              <span style={{ color: "#be1a05" , marginLeft:"20px"}}>Sangram Bal</span>
+            <span className={styles.heroName}>Sangram Bal</span>
           </h1>
-          <p className={styles.role}>Full Stack MERN Developer</p>
-          <p className={styles.typing}>
+          <p data-anime="hero-item" className={styles.role}>
+            Full Stack MERN Developer
+          </p>
+          <p data-anime="hero-item" className={styles.typing}>
             <span className={styles.typed}>{text}</span>
             <span className={styles.cursor} aria-hidden="true" />
           </p>
-          <p className={styles.lede}>
+          <p data-anime="hero-item" className={styles.lede}>
             Building scalable backends and polished frontend experiences with
             clean architecture, modern APIs, and production-ready systems.
           </p>
-          <div className={styles.actions}>
+          <div data-anime="hero-item" className={styles.actions}>
             <Button href="/resume.pdf" download>
               Download Resume
             </Button>
