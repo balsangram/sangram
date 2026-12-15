@@ -271,3 +271,27 @@ export function CrossedHammersIcon({ size = 19, className = '' }) {
   )
 }
 
+export function GamePadIcon({ size = 19, className = '' }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        d="M6.8 7.5 H17.2 C19.6 7.5 21.4 9.5 21.2 12 L20.6 16.4 C20.3 18.2 18.6 19.2 17 18.3 L14.5 16.5 H9.5 L7 18.3 C5.4 19.2 3.7 18.2 3.4 16.4 L2.8 12 C2.6 9.5 4.4 7.5 6.8 7.5 Z"
+        fill="#fef3c7"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path d="M8 10.2 V14.2 M6 12.2 H10" stroke="#1e293b" strokeWidth="1.7" strokeLinecap="round" />
+      <circle cx="16.8" cy="10.8" r="1.2" fill="#dc2626" />
+      <circle cx="14.5" cy="13.2" r="1.2" fill="#f59e0b" />
+    </svg>
+  )
+}
+

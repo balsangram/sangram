@@ -55,7 +55,7 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: var(--spacing-md);
+  margin-bottom: 0.75rem;
 }
 
 .title {
@@ -66,7 +66,7 @@
   line-height: 0.98;
   letter-spacing: -0.035em;
   color: var(--primary);
-  margin-bottom: var(--spacing-md);
+  margin-bottom: 0.85rem;
 }
 
 .heroName {
@@ -87,38 +87,54 @@
 .role {
   font-size: clamp(1.15rem, 2.2vw, 1.5rem);
   font-weight: 600;
+  line-height: 1.3;
   color: var(--primary);
-  margin-bottom: var(--spacing-md);
+  margin-bottom: 0.35rem;
 }
 
 .typing {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  min-height: 1.6em;
-  margin-bottom: var(--spacing-lg);
+  height: 2em;
+  margin-bottom: 1.35rem;
   padding: 0;
   border-radius: 0;
   background: transparent;
   border: none;
   box-shadow: none;
   backdrop-filter: none;
+  font-size: clamp(0.98rem, 2vw, 1.08rem);
   font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
   color: var(--accent);
+}
+
+.typed {
+  display: inline-block;
+  line-height: 1.2;
 }
 
 .cursor {
   width: 2px;
-  height: 1.1em;
+  height: 1.05em;
+  flex-shrink: 0;
   margin-left: 0.2rem;
   background: var(--accent);
   animation: blink 0.9s step-end infinite;
+  transition: margin-left 0.12s ease;
+}
+
+.cursorAtStart {
+  margin-left: 0;
 }
 
 .lede {
   width: min(40rem, 100%);
   font-size: var(--font-size-medium);
   color: var(--secondary);
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: 1.85rem;
 }
 
 .actions {
@@ -131,5 +147,11 @@
 @media (max-width: 640px) {
   .title {
     font-size: clamp(2.6rem, 14vw, 3.6rem);
+  }
+
+  .heroName {
+    display: block;
+    margin-left: 0;
+    margin-top: 0.15rem;
   }
 }

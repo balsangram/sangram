@@ -12,11 +12,13 @@ import {
 } from 'lucide-react'
 import AppLauncher from '../AppLauncher/AppLauncher'
 import CompressCard from '../CompressCard/CompressCard'
+import GameCard from '../GameCard/GameCard'
 import {
   AokijiIceIcon,
   ClimaRainIcon,
   CrossedHammersIcon,
   EnelDrumIcon,
+  GamePadIcon,
   LogPoseIcon,
   SkyCloudIcon,
   SunPiratesIcon,
@@ -355,10 +357,12 @@ export default function TypographyControls({ timeState, weatherState }) {
   const [openMenu, setOpenMenu] = useState(null)
   const [launcherOpen, setLauncherOpen] = useState(false)
   const [compressOpen, setCompressOpen] = useState(false)
+  const [gameOpen, setGameOpen] = useState(false)
   const panelRef = useRef(null)
 
   const closeLauncher = useCallback(() => setLauncherOpen(false), [])
   const closeCompress = useCallback(() => setCompressOpen(false), [])
+  const closeGame = useCallback(() => setGameOpen(false), [])
 
   useEffect(() => {
     const nextFont = applyFont(getStoredFontId())
@@ -384,6 +388,7 @@ export default function TypographyControls({ timeState, weatherState }) {
         event.preventDefault()
         setOpenMenu(null)
         setCompressOpen(false)
+        setGameOpen(false)
         setLauncherOpen((value) => !value)
       }
     }
@@ -512,10 +517,26 @@ export default function TypographyControls({ timeState, weatherState }) {
         title="Settings · Compress Image or File"
         onClick={() => {
           setOpenMenu(null)
+          setGameOpen(false)
           setCompressOpen((value) => !value)
         }}
       >
         <CrossedHammersIcon size={19} />
+      </button>
+
+      <button
+        type="button"
+        className={`${styles.iconBtn} ${gameOpen ? styles.active : ''}`}
+        aria-label="Open mini-games"
+        aria-expanded={gameOpen}
+        title="Grand Line Arcade · Mini-Games"
+        onClick={() => {
+          setOpenMenu(null)
+          setCompressOpen(false)
+          setGameOpen((value) => !value)
+        }}
+      >
+        <GamePadIcon size={19} />
       </button>
 
       <AppLauncher
@@ -526,6 +547,8 @@ export default function TypographyControls({ timeState, weatherState }) {
       />
 
       <CompressCard open={compressOpen} onClose={closeCompress} />
+
+      <GameCard open={gameOpen} onClose={closeGame} />
     </div>
   )
 }

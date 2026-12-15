@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import Hero from '../components/Hero/Hero'
 import About from '../components/About/About'
+import { useFullPageScroll } from '../utils/scrollAnimations'
 
 const Skills = lazy(() => import('../components/Skills/Skills'))
 const Experience = lazy(() => import('../components/Experience/Experience'))
@@ -14,6 +15,8 @@ function SectionFallback() {
 }
 
 export default function Home({ ready = true }) {
+  useFullPageScroll()
+
   return (
     <>
       <Hero ready={ready} />

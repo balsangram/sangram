@@ -96,8 +96,11 @@ export default function Hero({ ready = true }) {
             Full Stack MERN Developer
           </p>
           <p data-anime="hero-item" className={styles.typing}>
-            <span className={styles.typed}>{text}</span>
-            <span className={styles.cursor} aria-hidden="true" />
+            <span className={styles.typed}>{text || '\u200B'}</span>
+            <span
+              className={`${styles.cursor} ${!text ? styles.cursorAtStart : ''}`}
+              aria-hidden="true"
+            />
           </p>
           <p data-anime="hero-item" className={styles.lede}>
             Building scalable backends and polished frontend experiences with
