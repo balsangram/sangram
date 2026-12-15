@@ -17,7 +17,6 @@ import {
   EnelDrumIcon,
   LogPoseIcon,
   SkyCloudIcon,
-  StrawHatIcon,
   SunPiratesIcon,
 } from '../OnePieceIcons/OnePieceIcons'
 import { CITY_PRESETS, searchWeatherCities } from '../../hooks/useWeather'
@@ -222,6 +221,29 @@ function CityDropdown({ weatherState }) {
   )
 }
 
+function WantedHeader({ subtitle }) {
+  return (
+    <div className={styles.wantedTop}>
+      <div className={styles.wantedTitleRow}>
+        <span className={styles.wantedRule} aria-hidden="true" />
+        <span className={styles.wantedBanner}>WANTED</span>
+        <span className={styles.wantedRule} aria-hidden="true" />
+      </div>
+      <span className={styles.wantedSubBanner}>{subtitle}</span>
+    </div>
+  )
+}
+
+function WantedBountyDivider({ label }) {
+  return (
+    <div className={styles.bountyDivider} aria-hidden="true">
+      <span className={styles.bountyRule} />
+      <span className={styles.bountyText}>{label}</span>
+      <span className={styles.bountyRule} />
+    </div>
+  )
+}
+
 function TimePopup({ timeState, weatherState }) {
   const now = timeState?.now || new Date()
   const theme = timeState?.theme || 'day'
@@ -235,28 +257,42 @@ function TimePopup({ timeState, weatherState }) {
   )
 
   return (
-    <div className={`${styles.popup} ${styles.popupAnchorBottom}`} role="dialog" aria-label="Time and city selector">
-      <div className={styles.popupHeader}>
-        <span className={styles.popupLabel}>
-          <span className={styles.liveDot} aria-hidden="true" />
-          <ThemeIcon size={13} strokeWidth={2.2} className={styles.accentIcon} aria-hidden="true" />
-          <span>{phaseLabel}</span>
-        </span>
-        {timeZoneName ? <span className={styles.badge}>{timeZoneName}</span> : null}
+    <div className={styles.popup} role="dialog" aria-label="Time and city selector">
+      <WantedHeader subtitle="LOG POSE · GRAND LINE" />
+
+      <div className={styles.wantedFrame}>
+        <div className={styles.popupHeader}>
+          <span className={styles.popupLabel}>
+            <span className={styles.liveDot} aria-hidden="true" />
+            <ThemeIcon size={13} strokeWidth={2.2} className={styles.accentIcon} aria-hidden="true" />
+            <span>{phaseLabel}</span>
+          </span>
+          {timeZoneName ? <span className={styles.badge}>{timeZoneName}</span> : null}
+        </div>
+
+        <div className={styles.clockStage}>
+          <div className={styles.clockDetails}>
+            <time dateTime={now.toISOString()} className={styles.clockReadout}>
+              <span className={styles.clockMain}>
+                {hour}:{minute}
+              </span>
+              <span className={styles.clockSeconds}>:{second}</span>
+              {dayPeriod ? <span className={styles.clockPeriod}>{dayPeriod}</span> : null}
+            </time>
+
+            <p className={styles.popupSub}>
+              {cityName ? `${cityName} · ` : ''}
+              {formattedDate}
+            </p>
+          </div>
+
+          <span className={styles.dialOrb} aria-hidden="true">
+            <LogPoseIcon size={24} className={styles.dialIcon} />
+          </span>
+        </div>
       </div>
 
-      <time dateTime={now.toISOString()} className={styles.clockReadout}>
-        <span className={styles.clockMain}>
-          {hour}:{minute}
-        </span>
-        <span className={styles.clockSeconds}>:{second}</span>
-        {dayPeriod ? <span className={styles.clockPeriod}>{dayPeriod}</span> : null}
-      </time>
-
-      <p className={styles.popupSub}>
-        {cityName ? `${cityName} · ` : ''}
-        {formattedDate}
-      </p>
+      <WantedBountyDivider label="DEAD OR ALIVE" />
 
       {weatherState ? <CityDropdown weatherState={weatherState} /> : null}
     </div>
@@ -273,31 +309,37 @@ function WeatherPopup({ weatherState, timeState }) {
   const { hour, minute, dayPeriod } = formatZonedTime(now, weather.timeZone)
 
   return (
-    <div className={`${styles.popup} ${styles.popupAnchorBottom}`} role="dialog" aria-label="Weather and city selector">
-      <div className={styles.popupHeader}>
-        <span className={styles.popupLabel}>
-          <MapPin size={13} strokeWidth={2.2} className={styles.accentIcon} aria-hidden="true" />
-          <span>{weather.city}</span>
-        </span>
-        <span className={styles.badge}>
-          <ThemeIcon size={11} strokeWidth={2.2} aria-hidden="true" />
-          <span>{phaseLabel}</span>
-        </span>
-      </div>
+    <div className={styles.popup} role="dialog" aria-label="Weather and city selector">
+      <WantedHeader subtitle="CLIMA-TACT · WEATHER" />
 
-      <div className={styles.weatherRow}>
-        <span className={styles.weatherIconBox} aria-hidden="true">
-          <Icon size={22} strokeWidth={2} />
-        </span>
-        <div className={styles.weatherInfo}>
-          <span className={styles.weatherTemp}>
-            {weather.temperature !== null ? `${weather.temperature}°C` : '--°C'}
+      <div className={styles.wantedFrame}>
+        <div className={styles.popupHeader}>
+          <span className={styles.popupLabel}>
+            <MapPin size={13} strokeWidth={2.2} className={styles.accentIcon} aria-hidden="true" />
+            <span>{weather.city}</span>
           </span>
-          <span className={styles.popupSub}>
-            {weather.label} · {hour}:{minute} {dayPeriod}
+          <span className={styles.badge}>
+            <ThemeIcon size={11} strokeWidth={2.2} aria-hidden="true" />
+            <span>{phaseLabel}</span>
           </span>
         </div>
+
+        <div className={styles.weatherRow}>
+          <span className={styles.weatherIconBox} aria-hidden="true">
+            <Icon size={25} strokeWidth={2} />
+          </span>
+          <div className={styles.weatherInfo}>
+            <span className={styles.weatherTemp}>
+              {weather.temperature !== null ? `${weather.temperature}°C` : '--°C'}
+            </span>
+            <span className={styles.popupSub}>
+              {weather.label} · {hour}:{minute} {dayPeriod}
+            </span>
+          </div>
+        </div>
       </div>
+
+      <WantedBountyDivider label="GRAND LINE FORECAST" />
 
       <CityDropdown weatherState={weatherState} />
     </div>
@@ -456,20 +498,6 @@ export default function TypographyControls({ timeState, weatherState }) {
           ) : null}
         </div>
       ) : null}
-
-      <button
-        type="button"
-        className={`${styles.iconBtn} ${styles.launcherBtn} ${launcherOpen ? styles.active : ''}`}
-        aria-label="Open quick navigation launcher"
-        aria-expanded={launcherOpen}
-        title="Straw Hat Launcher (Ctrl+K)"
-        onClick={() => {
-          setOpenMenu(null)
-          setLauncherOpen((value) => !value)
-        }}
-      >
-        <StrawHatIcon size={20} />
-      </button>
 
       <AppLauncher
         open={launcherOpen}

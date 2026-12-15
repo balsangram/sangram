@@ -4,7 +4,7 @@
   right: 1rem;
   z-index: calc(var(--z-nav) + 1);
   display: grid;
-  gap: 0.55rem;
+  gap: 0.5rem;
   transform: translateY(-50%);
 }
 
@@ -15,12 +15,17 @@
 .iconBtn {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
   color: var(--primary);
   background: var(--background-pure);
-  border: 1.5px solid var(--line-strong);
-  box-shadow: 2px 2px 0 var(--line);
+  background: color-mix(in srgb, var(--background-pure) 86%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line-strong);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transition:
     color var(--transition-fast),
     background var(--transition-fast),
@@ -32,8 +37,11 @@
 .iconBtn:hover:not(:disabled) {
   color: var(--accent);
   border-color: var(--accent);
-  box-shadow: 3px 3px 0 var(--accent-border);
-  transform: translate(-1px, -1px);
+  background: var(--background-pure);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.12),
+    0 0 0 3px var(--accent-muted);
+  transform: translateY(-1px);
 }
 
 .iconBtn:disabled {
@@ -44,48 +52,145 @@
 .active {
   color: var(--accent);
   border-color: var(--accent);
-}
-
-.launcherBtn {
-  margin-top: 0.25rem;
-  color: var(--accent);
-  border-color: var(--accent-border);
-  background: var(--accent-muted);
-}
-
-.launcherBtn:hover:not(:disabled) {
   background: var(--background-pure);
-  border-color: var(--accent);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.12),
+    0 0 0 3px var(--accent-muted);
 }
 
 .menu,
 .popup {
+  --wanted-margin: #f6e7c5;
+  --wanted-paper: linear-gradient(168deg, #fcf3de 0%, #f3dfb2 52%, #e6c687 100%);
+  --wanted-vignette: rgba(110, 69, 34, 0.18);
+  --wanted-card: rgba(255, 250, 238, 0.78);
+  --wanted-card-glow: rgba(255, 255, 255, 0.65);
+  --wanted-ink: #24130a;
+  --wanted-muted: #6c4524;
+  --wanted-border: #6e4522;
+  --wanted-rule: rgba(110, 69, 34, 0.42);
+  --wanted-crimson: #9f1b1b;
+  --wanted-brass: #b47b2b;
+  --wanted-rivet: rgba(110, 69, 34, 0.65);
+
   position: absolute;
   top: 0;
-  right: calc(100% + 0.55rem);
-  background: var(--background-pure);
-  border: 1px solid var(--line);
-  box-shadow: 0 12px 32px rgba(17, 17, 17, 0.12);
+  right: calc(100% + 0.75rem);
+  border-radius: 8px;
+  color: var(--wanted-ink);
+  border: 1.5px solid var(--wanted-border);
+  background-color: #f4e2b8;
+  background-image:
+    radial-gradient(circle at 11px 11px, var(--wanted-rivet) 0 1.8px, transparent 2.4px),
+    radial-gradient(circle at calc(100% - 11px) 11px, var(--wanted-rivet) 0 1.8px, transparent 2.4px),
+    radial-gradient(circle at 11px calc(100% - 11px), var(--wanted-rivet) 0 1.8px, transparent 2.4px),
+    radial-gradient(circle at calc(100% - 11px) calc(100% - 11px), var(--wanted-rivet) 0 1.8px, transparent 2.4px),
+    radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.35), transparent 68%),
+    var(--wanted-paper);
+  box-shadow:
+    inset 0 0 0 3px var(--wanted-margin),
+    inset 0 0 0 4.5px var(--wanted-rule),
+    inset 0 0 28px var(--wanted-vignette),
+    0 20px 42px rgba(24, 14, 6, 0.26),
+    0 4px 12px rgba(24, 14, 6, 0.14);
+  animation: posterUnfurl 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:global([data-theme='night']) .menu,
+:global([data-theme='night']) .popup {
+  --wanted-margin: #171c2a;
+  --wanted-paper: linear-gradient(168deg, #1b2232 0%, #131826 55%, #0d111c 100%);
+  --wanted-vignette: rgba(0, 0, 0, 0.42);
+  --wanted-card: rgba(255, 240, 206, 0.055);
+  --wanted-card-glow: rgba(212, 166, 86, 0.08);
+  --wanted-ink: #f7ead0;
+  --wanted-muted: #cba76f;
+  --wanted-border: #a88044;
+  --wanted-rule: rgba(212, 166, 86, 0.32);
+  --wanted-crimson: #f87171;
+  --wanted-brass: #d4a656;
+  --wanted-rivet: rgba(212, 166, 86, 0.55);
+
+  background-color: #131826;
+  box-shadow:
+    inset 0 0 0 3px var(--wanted-margin),
+    inset 0 0 0 4.5px var(--wanted-rule),
+    inset 0 0 30px var(--wanted-vignette),
+    0 22px 46px rgba(0, 0, 0, 0.55),
+    0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
 .menu {
-  min-width: 160px;
-  padding: 0.4rem;
+  min-width: 184px;
+  padding: 0.7rem;
+  display: grid;
+  gap: 0.2rem;
 }
 
 .popup {
   display: grid;
-  gap: 0.65rem;
-  width: 272px;
+  gap: 0.72rem;
+  width: 296px;
   max-height: calc(100vh - var(--nav-height) - 2rem);
   overflow-y: auto;
-  padding: 0.9rem 1rem;
-  border-left: 3px solid var(--accent);
-}
-
-.popupAnchorBottom {
+  padding: 1.05rem 1.12rem 1.08rem;
   top: auto;
   bottom: 0;
+}
+
+.wantedTop {
+  display: grid;
+  gap: 0.22rem;
+  text-align: center;
+  padding-bottom: 0.52rem;
+  border-bottom: 1.5px solid var(--wanted-rule);
+}
+
+.wantedTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.wantedRule {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--wanted-border), transparent);
+  opacity: 0.7;
+}
+
+.wantedBanner {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.32rem;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  padding-left: 0.24em;
+  line-height: 1;
+  color: var(--wanted-ink);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.wantedSubBanner {
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+  text-transform: uppercase;
+  color: var(--wanted-crimson);
+}
+
+.wantedFrame {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.78rem 0.85rem;
+  border-radius: 5px;
+  border: 1.5px solid var(--wanted-border);
+  background:
+    radial-gradient(circle at 85% 20%, var(--wanted-card-glow), transparent 60%),
+    var(--wanted-card);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.14),
+    inset 0 2px 8px rgba(44, 24, 16, 0.08);
 }
 
 .popupHeader {
@@ -93,108 +198,187 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  padding-bottom: 0.42rem;
+  border-bottom: 1px dashed var(--wanted-rule);
 }
 
 .popupLabel {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.68rem;
-  font-weight: 700;
+  min-width: 0;
+  font-size: 0.66rem;
+  font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--wanted-muted);
+}
+
+.popupLabel span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .liveDot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
-  animation: pulseGlow 2s ease-in-out infinite;
+  flex-shrink: 0;
+  background: var(--wanted-crimson);
+  box-shadow: 0 0 0 2px rgba(159, 27, 27, 0.22);
+  animation: livePulse 2s ease-in-out infinite;
 }
 
 .accentIcon {
-  color: var(--accent);
+  color: var(--wanted-crimson);
   flex-shrink: 0;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  font-size: 0.64rem;
-  font-weight: 700;
+  gap: 0.26rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  font-size: 0.61rem;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
-  padding: 0.12rem 0.38rem;
-  background: var(--accent-muted);
+  color: var(--wanted-ink);
+  padding: 0.16rem 0.5rem;
+  border: 1px solid var(--wanted-rule);
+  background: var(--wanted-card);
+}
+
+.clockStage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.clockDetails {
+  display: grid;
+  gap: 0.28rem;
+  min-width: 0;
 }
 
 .clockReadout {
   display: flex;
   align-items: baseline;
   font-variant-numeric: tabular-nums;
-  line-height: 1.05;
+  line-height: 1;
 }
 
 .clockMain {
-  font-size: 1.55rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  color: var(--primary);
+  font-size: 1.72rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--wanted-ink);
 }
 
 .clockSeconds {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--accent);
-  margin-left: 0.05rem;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--wanted-crimson);
+  margin-left: 0.08rem;
 }
 
 .clockPeriod {
-  margin-left: 0.4rem;
-  font-size: 0.72rem;
-  font-weight: 700;
+  margin-left: 0.36rem;
+  padding: 0.12rem 0.32rem;
+  border-radius: 4px;
+  background: rgba(159, 27, 27, 0.1);
+  font-size: 0.64rem;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--secondary);
+  color: var(--wanted-crimson);
 }
 
 .popupSub {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--wanted-muted);
+}
+
+.dialOrb {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1.5px solid var(--wanted-brass);
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.55), rgba(180, 123, 43, 0.16));
+  color: var(--wanted-ink);
+  box-shadow:
+    inset 0 1px 4px rgba(255, 255, 255, 0.38),
+    0 2px 8px rgba(44, 24, 16, 0.12);
+}
+
+.dialIcon {
+  animation: logPoseDrift 6s ease-in-out infinite;
 }
 
 .weatherRow {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.8rem;
 }
 
 .weatherIconBox {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  background: var(--accent-muted);
-  color: var(--accent);
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid var(--wanted-brass);
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.55), rgba(180, 123, 43, 0.15));
+  color: var(--wanted-ink);
   flex-shrink: 0;
+  box-shadow:
+    inset 0 1px 4px rgba(255, 255, 255, 0.35),
+    0 2px 8px rgba(44, 24, 16, 0.1);
 }
 
 .weatherInfo {
   display: grid;
-  gap: 0.1rem;
+  gap: 0.16rem;
 }
 
 .weatherTemp {
-  font-size: 1.45rem;
-  font-weight: 700;
+  font-size: 1.66rem;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
-  line-height: 1.05;
-  color: var(--primary);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--wanted-ink);
+}
+
+.bountyDivider {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.bountyRule {
+  flex: 1;
+  height: 1px;
+  background: var(--wanted-rule);
+}
+
+.bountyText {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
+  color: var(--wanted-ink);
+  opacity: 0.85;
+  white-space: nowrap;
 }
 
 .combobox {
@@ -209,46 +393,55 @@
 
 .searchIcon {
   position: absolute;
-  left: 0.55rem;
-  color: var(--muted);
+  left: 0.65rem;
+  color: var(--wanted-muted);
   pointer-events: none;
 }
 
 .cityInput {
   width: 100%;
-  padding: 0.45rem 1.85rem 0.45rem 1.75rem;
-  border: 1px solid var(--line);
-  border-radius: 0;
-  background: var(--background);
-  color: var(--primary);
+  padding: 0.5rem 2rem 0.5rem 1.85rem;
+  border: 1.5px solid var(--wanted-rule);
+  border-radius: 5px;
+  background: var(--wanted-card);
+  color: var(--wanted-ink);
   font: inherit;
   font-size: 0.78rem;
+  font-weight: 600;
   outline: none;
-  transition: border-color var(--transition-fast);
+  box-shadow: inset 0 1px 3px rgba(44, 24, 16, 0.06);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .cityInput:focus {
-  border-color: var(--accent);
+  border-color: var(--wanted-crimson);
+  box-shadow: 0 0 0 3px rgba(159, 27, 27, 0.14);
 }
 
 .cityInput::placeholder {
-  color: var(--primary);
-  opacity: 0.78;
+  color: var(--wanted-ink);
+  opacity: 0.82;
 }
 
 .chevronBtn {
   position: absolute;
-  right: 0.25rem;
+  right: 0.3rem;
   display: grid;
   place-items: center;
   width: 24px;
   height: 24px;
-  color: var(--muted);
-  transition: color var(--transition-fast);
+  border-radius: 4px;
+  color: var(--wanted-muted);
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast);
 }
 
 .chevronBtn:hover {
-  color: var(--accent);
+  color: var(--wanted-crimson);
+  background: rgba(159, 27, 27, 0.08);
 }
 
 .chevronBtn svg {
@@ -260,28 +453,34 @@
 }
 
 .dropdownList {
-  margin-top: 0.35rem;
-  max-height: 175px;
+  margin-top: 0.4rem;
+  max-height: 170px;
   overflow-y: auto;
-  border: 1px solid var(--line);
-  background: var(--background);
+  border-radius: 5px;
+  border: 1.5px solid var(--wanted-rule);
+  background: var(--wanted-card);
+  scrollbar-width: thin;
 }
 
 .dropdownStatus {
-  padding: 0.5rem 0.6rem;
+  padding: 0.55rem 0.7rem;
   font-size: 0.74rem;
-  color: var(--muted);
+  font-weight: 500;
+  color: var(--wanted-muted);
 }
 
 .dropdownOption {
   width: 100%;
-  padding: 0.48rem 0.6rem;
+  padding: 0.48rem 0.7rem;
   text-align: left;
   font-size: 0.78rem;
-  color: var(--primary);
-  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--wanted-ink);
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid rgba(124, 82, 48, 0.18);
   transition:
     background var(--transition-fast),
+    border-color var(--transition-fast),
     color var(--transition-fast);
 }
 
@@ -291,23 +490,66 @@
 
 .dropdownOption:hover,
 .dropdownSelected {
-  background: var(--accent-muted);
-  color: var(--accent);
+  background: rgba(159, 27, 27, 0.1);
+  border-left-color: var(--wanted-crimson);
+  color: var(--wanted-crimson);
 }
 
 .option {
   width: 100%;
-  padding: 0.7rem 0.8rem;
+  padding: 0.56rem 0.72rem;
+  border-radius: 4px;
   text-align: left;
-  font-size: 1rem;
-  color: var(--primary);
-  transition: background var(--transition-fast);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--wanted-ink);
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .option:hover,
 .selected {
-  background: var(--accent-muted);
-  color: var(--accent);
+  background: rgba(159, 27, 27, 0.12);
+  color: var(--wanted-crimson);
+}
+
+@keyframes posterUnfurl {
+  from {
+    opacity: 0;
+    transform: translateX(8px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes livePulse {
+
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes logPoseDrift {
+
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+
+  50% {
+    transform: rotate(7deg);
+  }
 }
 
 @media (max-width: 640px) {
@@ -322,5 +564,19 @@
   .popup {
     top: auto;
     bottom: 0;
+  }
+
+  .popup {
+    width: min(296px, calc(100vw - 4.75rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .menu,
+  .popup,
+  .liveDot,
+  .dialIcon {
+    animation: none;
   }
 }

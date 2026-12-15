@@ -26,7 +26,7 @@ const CRUISING_FLEET = [
     variant: 'sunny',
     layer: 'front',
     direction: 'ltr',
-    duration: 15000,
+    duration: 58000,
     progress: 0.62,
     bottom: '5px',
     width: 96,
@@ -38,7 +38,7 @@ const CRUISING_FLEET = [
     variant: 'marine',
     layer: 'back',
     direction: 'rtl',
-    duration: 18500,
+    duration: 68000,
     progress: 0.28,
     bottom: '14px',
     width: 76,
@@ -50,7 +50,7 @@ const CRUISING_FLEET = [
     variant: 'crimson',
     layer: 'back',
     direction: 'ltr',
-    duration: 21000,
+    duration: 78000,
     progress: 0.18,
     bottom: '16px',
     width: 68,
@@ -329,26 +329,26 @@ export default function Footer({ weatherEffect = 'cloudy' }) {
 
       scope = createScope({ root: footerRef }).add(() => {
         animate('[data-anime="ship-flag"]', {
-          scaleX: [0.78, 1.15],
-          duration: isRain || isStorm ? 340 : 620,
+          scaleX: [0.84, 1.1],
+          duration: isRain || isStorm ? 1400 : 2400,
           alternate: true,
           loop: true,
           ease: 'inOutSine',
         })
 
         animate('[data-anime="harbor-wave-back"]', {
-          translateX: isStorm ? [60, -60] : isRain ? [48, -48] : [28, -28],
-          translateY: isStorm ? [-6, 4] : isRain ? [-4, 3] : [0, 0],
-          duration: isStorm ? 950 : isRain ? 1350 : 3800,
+          translateX: isStorm ? [45, -45] : isRain ? [34, -34] : [22, -22],
+          translateY: isStorm ? [-4, 3] : isRain ? [-2.5, 2.5] : [0, 0],
+          duration: isStorm ? 2800 : isRain ? 4200 : 11000,
           alternate: true,
           loop: true,
           ease: 'inOutSine',
         })
 
         animate('[data-anime="harbor-wave"]', {
-          translateX: isStorm ? [-64, 64] : isRain ? [-50, 50] : [-32, 32],
-          translateY: isStorm ? [5, -6] : isRain ? [4, -4] : [0, 0],
-          duration: isStorm ? 800 : isRain ? 1150 : 3200,
+          translateX: isStorm ? [-48, 48] : isRain ? [-38, 38] : [-24, 24],
+          translateY: isStorm ? [4, -4] : isRain ? [2.5, -2.5] : [0, 0],
+          duration: isStorm ? 2400 : isRain ? 3600 : 9500,
           alternate: true,
           loop: true,
           ease: 'inOutSine',
@@ -357,8 +357,8 @@ export default function Footer({ weatherEffect = 'cloudy' }) {
         animate('[data-anime="bird"]', {
           translateX: [-12, 18],
           translateY: [4, -7],
-          duration: 3600,
-          delay: stagger(280),
+          duration: 9000,
+          delay: stagger(650),
           alternate: true,
           loop: true,
           ease: 'inOutSine',
@@ -368,8 +368,8 @@ export default function Footer({ weatherEffect = 'cloudy' }) {
           translateX: [-8, 10],
           translateY: [6, -14],
           scale: [0.7, 1.35],
-          duration: 2800,
-          delay: stagger(220),
+          duration: 6800,
+          delay: stagger(450),
           alternate: true,
           loop: true,
           ease: 'inOutSine',
@@ -378,7 +378,7 @@ export default function Footer({ weatherEffect = 'cloudy' }) {
         CRUISING_FLEET.forEach((ship, index) => {
           const fromX = ship.direction === 'rtl' ? w + 130 : -130
           const toX = ship.direction === 'rtl' ? -130 : w + 130
-          const speedScale = isStorm ? 0.65 : isRain ? 0.78 : 1
+          const speedScale = isStorm ? 0.78 : isRain ? 0.88 : 1
           const dur = Math.round(ship.duration * speedScale)
 
           const sail = animate(`[data-anime="fleet-${ship.id}"]`, {
@@ -390,9 +390,9 @@ export default function Footer({ weatherEffect = 'cloudy' }) {
           sail.seek(Math.round(dur * ship.progress))
 
           animate(`[data-anime="fleet-rock-${ship.id}"]`, {
-            rotate: isStorm ? [-11, 12] : isRain ? [-8, 9] : [-3, 3],
-            translateY: isStorm ? [-6, 6] : isRain ? [-5, 5] : [-2.5, 2.5],
-            duration: isStorm ? 850 + index * 120 : isRain ? 1050 + index * 120 : 1750 + index * 200,
+            rotate: isStorm ? [-9, 10] : isRain ? [-6, 7] : [-2, 2],
+            translateY: isStorm ? [-4, 4] : isRain ? [-3, 3] : [-1.8, 1.8],
+            duration: isStorm ? 2400 + index * 280 : isRain ? 3200 + index * 280 : 4800 + index * 420,
             alternate: true,
             loop: true,
             ease: 'inOutSine',
@@ -404,61 +404,61 @@ export default function Footer({ weatherEffect = 'cloudy' }) {
           createTimeline({ loop: true })
             .add('[data-anime="ship-one"]', {
               translateX: [-130, strikeX],
-              translateY: [0, -6, 4, -5, 0],
+              translateY: [0, -5, 3, -4, 0],
               opacity: [1, 1],
-              duration: 3400,
+              duration: 9500,
               ease: 'outSine',
             })
             .add('[data-anime="ship-one-rock"]', {
-              rotate: [-10, 14, -12, 16],
-              duration: 3200,
+              rotate: [-8, 10, -9, 12],
+              duration: 9000,
               ease: 'inOutSine',
             }, '<')
             .add('[data-anime="storm-bolt"]', {
-              opacity: [0, 1, 0.2, 1, 0],
-              duration: 520,
-            }, '-=200')
+              opacity: [0, 1, 0.25, 1, 0],
+              duration: 900,
+            }, '-=350')
             .add('[data-anime="storm-boom"]', {
               scale: [0.2, 2.2],
               opacity: [0.95, 0],
-              duration: 650,
+              duration: 1100,
               ease: 'outExpo',
-            }, '-=360')
+            }, '-=550')
             .add('[data-anime="mast-break"]', {
               rotate: [0, 42],
               translateY: [0, 14],
-              duration: 700,
+              duration: 1600,
               ease: 'inBack(1.3)',
-            }, '-=420')
+            }, '-=650')
             .add('[data-anime="ship-one-rock"]', {
-              rotate: [16, -28],
-              duration: 1200,
+              rotate: [12, -26],
+              duration: 2600,
               ease: 'inQuad',
             }, '<')
             .add('[data-anime="ship-one"]', {
               translateY: [0, 62],
               opacity: [1, 0],
-              duration: 1300,
+              duration: 2800,
               ease: 'inQuad',
-            }, '-=950')
+            }, '-=1900')
             .add('[data-anime="mast-break"]', {
               rotate: 0,
               translateY: 0,
               duration: 50,
-            }, '+=600')
+            }, '+=1200')
         } else if (isRain) {
           const rainSail = animate('[data-anime="ship-one"]', {
             translateX: [-130, w + 130],
-            duration: 9500,
+            duration: 38000,
             loop: true,
             ease: 'linear',
           })
-          rainSail.seek(2400)
+          rainSail.seek(9500)
 
           animate('[data-anime="ship-one-rock"]', {
-            rotate: [-10, 11],
-            translateY: [-8, 7],
-            duration: 950,
+            rotate: [-7, 8],
+            translateY: [-5, 5],
+            duration: 2800,
             alternate: true,
             loop: true,
             ease: 'inOutSine',
@@ -473,87 +473,87 @@ export default function Footer({ weatherEffect = 'cloudy' }) {
             .add('[data-anime="ship-one"]', {
               translateX: [-130, p1Meet],
               opacity: [1, 1],
-              duration: 3600,
+              duration: 14000,
               ease: 'outSine',
             })
             .add('[data-anime="ship-two"]', {
               translateX: [w + 130, p2Meet],
               opacity: [1, 1],
-              duration: 3600,
+              duration: 14000,
               ease: 'outSine',
             }, '<')
             .add('[data-anime="flash-one"]', {
               scale: [0.4, 1.5],
               opacity: [1, 0],
-              duration: 280,
+              duration: 480,
             })
             .add('[data-anime="shot-one"]', {
               translateX: [shot1From, shot2From],
               translateY: [0, -18, 2],
               opacity: [1, 1, 0],
-              duration: 620,
+              duration: 1600,
               ease: 'linear',
             }, '<')
             .add('[data-anime="ship-two-rock"]', {
-              rotate: [0, 9, -4, 0],
-              duration: 460,
-            }, '-=140')
+              rotate: [0, 8, -4, 0],
+              duration: 900,
+            }, '-=280')
             .add('[data-anime="boom-mid"]', {
               translateX: [shot2From, shot2From],
               scale: [0.3, 1.8],
               opacity: [0.95, 0],
-              duration: 460,
+              duration: 950,
               ease: 'outExpo',
             }, '<')
             .add('[data-anime="flash-two"]', {
               scale: [0.4, 1.5],
               opacity: [1, 0],
-              duration: 280,
-            }, '+=180')
+              duration: 480,
+            }, '+=500')
             .add('[data-anime="shot-two"]', {
               translateX: [shot2From, shot1From],
               translateY: [0, -18, 2],
               opacity: [1, 1, 0],
-              duration: 620,
+              duration: 1600,
               ease: 'linear',
             }, '<')
             .add('[data-anime="ship-one-rock"]', {
-              rotate: [0, -9, 4, 0],
-              duration: 460,
-            }, '-=140')
+              rotate: [0, -8, 4, 0],
+              duration: 900,
+            }, '-=280')
             .add('[data-anime="boom-mid"]', {
               translateX: [shot1From, shot1From],
               scale: [0.3, 1.8],
               opacity: [0.95, 0],
-              duration: 460,
+              duration: 950,
               ease: 'outExpo',
             }, '<')
             .add('[data-anime="ship-one"]', {
               translateX: [p1Meet, w + 140],
-              duration: 4200,
+              duration: 16000,
               ease: 'inSine',
-            }, '+=300')
+            }, '+=900')
             .add('[data-anime="ship-two"]', {
               translateX: [p2Meet, -140],
-              duration: 4200,
+              duration: 16000,
               ease: 'inSine',
             }, '<')
 
-          battleTl.seek(1800)
+          battleTl.seek(7000)
 
           animate('[data-anime="ship-one-rock"]', {
-            rotate: [-3, 3],
-            translateY: [-3, 3],
-            duration: 1800,
+            rotate: [-2, 2],
+            translateY: [-2, 2],
+            duration: 4600,
             alternate: true,
             loop: true,
             ease: 'inOutSine',
           })
 
           animate('[data-anime="ship-two-rock"]', {
-            rotate: [3, -3],
-            translateY: [3, -3],
-            duration: 1900,
+            rotate: [2, -2],
+            translateY: [2, -2],
+            duration: 4800,
             alternate: true,
             loop: true,
             ease: 'inOutSine',

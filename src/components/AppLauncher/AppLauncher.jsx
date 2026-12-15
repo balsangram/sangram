@@ -105,7 +105,7 @@ const LINK_ITEMS = [
     href: '/resume.pdf',
     download: 'Sangram-Bal-Resume.pdf',
     icon: BountyScrollIcon,
-    tone: '13, 107, 99',
+    tone: '180, 83, 9',
   },
   {
     id: 'link-github',
@@ -248,13 +248,27 @@ export default function AppLauncher({ open, onClose, colorId = 'auto', onSelectC
         className={styles.dialog}
         role="dialog"
         aria-modal="true"
-        aria-label="Quick navigation app launcher"
+        aria-label="Wanted Navigator quick app launcher"
       >
-        <div className={styles.accentRibbon} aria-hidden="true" />
+        <div className={styles.wantedHeader}>
+          <div className={styles.wantedSeal}>
+            <span className={styles.wantedTitle}>WANTED</span>
+            <span className={styles.wantedSub}>DEAD OR ALIVE · GRAND LINE NAVIGATOR</span>
+          </div>
+          <button
+            type="button"
+            className={styles.closeBtn}
+            onClick={onClose}
+            aria-label="Close launcher"
+            title="Close (Esc)"
+          >
+            <X size={16} strokeWidth={2.2} />
+          </button>
+        </div>
 
         <div className={styles.header}>
           <div className={styles.searchBar}>
-            <StrawHatIcon size={18} className={styles.searchIcon} />
+            <StrawHatIcon size={20} className={styles.searchIcon} />
             <input
               ref={inputRef}
               type="text"
@@ -265,15 +279,9 @@ export default function AppLauncher({ open, onClose, colorId = 'auto', onSelectC
               aria-label="Filter launcher shortcuts"
             />
           </div>
-          <button
-            type="button"
-            className={styles.closeBtn}
-            onClick={onClose}
-            aria-label="Close launcher"
-            title="Close (Esc)"
-          >
-            <X size={16} strokeWidth={2} />
-          </button>
+          <span className={styles.bountyMark} aria-hidden="true">
+            ฿ 3,000,000,000-
+          </span>
         </div>
 
         <div className={styles.toolbar}>
@@ -358,13 +366,13 @@ export default function AppLauncher({ open, onClose, colorId = 'auto', onSelectC
               </section>
             ))
           ) : (
-            <p className={styles.empty}>No matching shortcuts for &ldquo;{query}&rdquo;.</p>
+            <p className={styles.empty}>No matching bounty shortcuts for &ldquo;{query}&rdquo;.</p>
           )}
         </div>
 
         <div className={styles.footer}>
-          <span>Press Ctrl+K / Cmd+K anytime to toggle</span>
-          <span>Esc to close</span>
+          <span className={styles.marineStamp}>MARINE · CTRL+K / CMD+K</span>
+          <span>ESC TO CLOSE</span>
         </div>
       </div>
     </div>,

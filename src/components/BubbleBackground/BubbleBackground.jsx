@@ -2,25 +2,23 @@ import { useEffect, useMemo, useRef } from 'react'
 import { animate, createScope, createTimeline, stagger } from 'animejs'
 import styles from './BubbleBackground.module.css'
 
-function createClouds(count) {
-  return Array.from({ length: count }, (_, index) => ({
-    id: index,
-    top: `${5 + ((index * 11) % 62)}%`,
-    scale: 0.6 + ((index % 5) * 0.18),
-    duration: `${36 + (index % 8) * 5}s`,
-    delay: `${-((index * 6) % 34)}s`,
-    opacity: 0.72 + ((index % 3) * 0.1),
-  }))
-}
+const SKY_CLOUDS = [
+  { id: 0, variant: 0, top: '5%', scale: 0.78, opacity: 0.42, duration: 78000, progress: 0.12 },
+  { id: 1, variant: 1, top: '12%', scale: 0.95, opacity: 0.36, duration: 92000, progress: 0.46 },
+  { id: 2, variant: 2, top: '8%', scale: 0.68, opacity: 0.4, duration: 68000, progress: 0.78 },
+  { id: 3, variant: 1, top: '22%', scale: 0.85, opacity: 0.3, duration: 86000, progress: 0.28 },
+  { id: 4, variant: 0, top: '28%', scale: 0.62, opacity: 0.32, duration: 74000, progress: 0.64 },
+  { id: 5, variant: 2, top: '18%', scale: 0.74, opacity: 0.34, duration: 96000, progress: 0.9 },
+]
 
 function createRaindrops(count, isStorm) {
   return Array.from({ length: count }, (_, index) => ({
     id: index,
     left: `${(index * 17 + (index % 5) * 3) % 100}%`,
     duration: isStorm
-      ? `${0.46 + ((index % 6) * 0.06)}s`
-      : `${0.72 + ((index % 7) * 0.08)}s`,
-    delay: `${-((index * 0.23) % 2.4)}s`,
+      ? `${0.95 + ((index % 6) * 0.1)}s`
+      : `${1.45 + ((index % 7) * 0.14)}s`,
+    delay: `${-((index * 0.45) % 4)}s`,
     height: isStorm ? `${22 + (index % 5) * 6}px` : `${15 + (index % 4) * 5}px`,
     opacity: isStorm ? 0.45 + ((index % 4) * 0.12) : 0.35 + ((index % 4) * 0.1),
   }))
@@ -31,8 +29,8 @@ function createIceParticles(count) {
     id: index,
     left: `${(index * 19 + (index % 7) * 3) % 100}%`,
     size: `${7 + (index % 5) * 2.5}px`,
-    duration: `${4.5 + (index % 6) * 1.1}s`,
-    delay: `${-((index * 0.55) % 6)}s`,
+    duration: `${8.5 + (index % 6) * 1.8}s`,
+    delay: `${-((index * 0.9) % 10)}s`,
     opacity: 0.65 + ((index % 4) * 0.09),
     isCrystal: index % 2 === 0,
   }))
@@ -50,21 +48,40 @@ function createStars(count) {
   }))
 }
 
-function AnimeCloud({ className, style }) {
+const CLOUD_SHAPES = [
+  {
+    shadow:
+      'M24 84 H224 C236 84 244 74 242 62 C240 51 228 45 215 47 C210 25 188 12 162 17 C146 6 122 5 104 16 C84 12 64 22 58 40 C40 40 24 50 18 66 C13 76 17 84 24 84 Z',
+    mid:
+      'M28 77 H220 C230 77 236 69 234 59 C232 49 221 44 210 46 C206 27 186 15 162 19 C147 9 123 8 105 18 C87 14 67 24 61 41 C45 41 30 50 24 64 C20 72 22 77 28 77 Z',
+    highlight:
+      'M60 44 C69 26 89 17 107 21 C124 12 145 12 160 22 C180 18 197 29 202 46 C185 38 166 37 147 39 C133 30 112 30 96 38 C82 36 70 39 60 44 Z',
+  },
+  {
+    shadow:
+      'M18 82 H234 C248 82 254 72 250 60 C246 49 232 44 218 47 C212 32 194 24 176 28 C162 14 136 10 114 20 C94 16 74 26 68 42 C48 40 28 50 18 65 C12 74 12 82 18 82 Z',
+    mid:
+      'M22 76 H230 C242 76 246 68 242 58 C238 48 226 44 214 46 C208 34 192 26 176 30 C162 17 137 14 116 22 C97 19 77 28 71 43 C52 41 33 50 24 63 C18 71 18 76 22 76 Z',
+    highlight:
+      'M74 44 C82 28 100 21 118 24 C138 17 160 19 173 32 C188 28 202 35 208 46 C192 40 174 40 158 43 C142 33 122 33 105 40 C93 38 82 40 74 44 Z',
+  },
+  {
+    shadow:
+      'M30 82 H208 C222 82 228 72 224 61 C220 51 206 46 194 49 C188 30 166 18 142 22 C128 10 104 10 88 22 C70 20 54 32 50 48 C36 48 24 58 22 70 C20 77 24 82 30 82 Z',
+    mid:
+      'M34 76 H204 C216 76 220 68 216 59 C212 50 200 46 190 48 C184 32 164 21 142 24 C128 13 105 13 90 24 C74 22 58 33 54 48 C41 48 30 57 28 67 C26 73 29 76 34 76 Z',
+    highlight:
+      'M58 48 C64 33 78 24 94 26 C108 16 128 16 141 26 C160 23 176 33 182 47 C168 41 152 40 136 43 C122 34 104 34 90 42 C78 41 67 43 58 48 Z',
+  },
+]
+
+function AnimeCloud({ variant = 0, className, style }) {
+  const shape = CLOUD_SHAPES[variant % CLOUD_SHAPES.length]
   return (
-    <svg className={className} style={style} viewBox="0 0 240 100" fill="none">
-      <path
-        d="M28 84 H212 C226 84 234 74 232 62 C230 50 218 44 206 46 C202 24 182 10 158 14 C144 4 122 2 104 12 C86 8 66 18 60 36 C42 36 26 48 22 64 C16 74 20 84 28 84 Z"
-        className={styles.cloudShadow}
-      />
-      <path
-        d="M32 76 H208 C220 76 226 68 224 58 C222 48 212 43 202 45 C198 25 180 12 158 16 C144 6 122 5 104 14 C88 10 68 20 62 37 C46 37 32 47 28 62 C24 70 26 76 32 76 Z"
-        className={styles.cloudMid}
-      />
-      <path
-        d="M58 42 C66 23 86 13 104 17 C122 8 143 9 157 19 C178 15 194 27 198 46 C182 38 165 36 146 38 C132 28 112 28 96 36 C82 34 68 37 58 42 Z"
-        className={styles.cloudHighlight}
-      />
+    <svg className={className} style={style} viewBox="0 0 260 100" fill="none">
+      <path d={shape.shadow} className={styles.cloudShadow} />
+      <path d={shape.mid} className={styles.cloudMid} />
+      <path d={shape.highlight} className={styles.cloudHighlight} />
     </svg>
   )
 }
@@ -116,10 +133,7 @@ function EnelThunderDrums() {
       viewBox="0 0 260 220"
       fill="none"
     >
-      <path
-        d="M54 166 A92 92 0 0 1 206 166"
-        className={styles.enelArc}
-      />
+      <path d="M54 166 A92 92 0 0 1 206 166" className={styles.enelArc} />
       {angles.map((angle) => {
         const rad = ((angle - 90) * Math.PI) / 180
         const cx = 130 + 92 * Math.cos(rad)
@@ -152,10 +166,7 @@ function NamiRainTempo() {
         d="M52 62 C52 46 66 36 80 38 C96 36 108 48 106 64 C96 70 62 70 52 62 Z"
         className={styles.tempoCloud}
       />
-      <path
-        d="M36 74 Q80 94 124 74"
-        className={styles.tempoRing}
-      />
+      <path d="M36 74 Q80 94 124 74" className={styles.tempoRing} />
     </svg>
   )
 }
@@ -184,7 +195,6 @@ function WindSpiral({ className, style }) {
 
 export default function BubbleBackground({ effect = 'cloudy', theme = 'day' }) {
   const stageRef = useRef(null)
-  const clouds = useMemo(() => createClouds(8), [])
   const raindrops = useMemo(
     () => createRaindrops(effect === 'storm' ? 75 : 48, effect === 'storm'),
     [effect]
@@ -233,107 +243,137 @@ export default function BubbleBackground({ effect = 'cloudy', theme = 'day' }) {
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduceMotion || !stageRef.current) return undefined
+    const stageNode = stageRef.current
+    if (reduceMotion || !stageNode) return undefined
 
-    const scope = createScope({ root: stageRef }).add(() => {
-      animate('[data-anime="cloud"]', {
-        translateY: [-8, 8],
-        duration: 4200,
-        delay: stagger(320),
-        alternate: true,
-        loop: true,
-        ease: 'inOutSine',
+    let scope = null
+
+    const runSkyAnimations = () => {
+      scope?.revert()
+      const viewWidth = stageNode.clientWidth || window.innerWidth || 1200
+
+      // Clear static fallback left offsets so numeric translateX drifts cleanly across full sky
+      stageNode.querySelectorAll('[data-anime="cloud-drift"]').forEach((el) => {
+        el.style.left = '0px'
       })
 
-      if (showSun) {
-        createTimeline()
-          .add('[data-anime="sun"]', {
-            scale: [0.65, 1],
-            opacity: [0, 1],
-            duration: 950,
-            ease: 'outElastic(1, 0.72)',
+      scope = createScope({ root: stageRef }).add(() => {
+        SKY_CLOUDS.forEach((cloud) => {
+          const dur = isStorm ? Math.round(cloud.duration * 0.65) : cloud.duration
+          const drift = animate(`[data-cloud-id="${cloud.id}"]`, {
+            translateX: [-280, viewWidth + 280],
+            duration: dur,
+            loop: true,
+            ease: 'linear',
           })
-          .add('[data-anime="flare"]', {
-            translateX: [-8, 12],
-            translateY: [6, -10],
-            scale: [0.85, 1.15],
-            duration: 3600,
+          drift.seek(Math.round(dur * cloud.progress))
+        })
+
+        animate('[data-anime="cloud-bob"]', {
+          translateY: [-5, 5],
+          duration: 9500,
+          delay: stagger(700),
+          alternate: true,
+          loop: true,
+          ease: 'inOutSine',
+        })
+
+        if (showSun) {
+          createTimeline()
+            .add('[data-anime="sun"]', {
+              scale: [0.65, 1],
+              opacity: [0, 1],
+              duration: 1250,
+              ease: 'outElastic(1, 0.72)',
+            })
+            .add('[data-anime="flare"]', {
+              translateX: [-8, 12],
+              translateY: [6, -10],
+              scale: [0.85, 1.15],
+              duration: 6200,
+              alternate: true,
+              loop: true,
+              ease: 'inOutSine',
+            })
+
+          animate('[data-anime="sun-rotate"]', {
+            rotate: [0, 360],
+            duration: 90000,
+            loop: true,
+            ease: 'linear',
+          })
+        }
+
+        if (showMoon) {
+          animate('[data-anime="moon"]', {
+            scale: [0.75, 1],
+            opacity: [0, 1],
+            duration: 900,
+            ease: 'outBack(1.4)',
+          })
+
+          animate('[data-anime="cross-star"]', {
+            rotate: [-25, 25],
+            scale: [0.75, 1.25],
+            duration: 2800,
+            delay: stagger(140, { from: 'center' }),
+            alternate: true,
+            loop: true,
+            ease: 'inOutSine',
+          })
+        }
+
+        if (isRain) {
+          animate('[data-anime="rain-tempo"]', {
+            translateY: [-6, 6],
+            scale: [0.95, 1.04],
+            duration: 2800,
+            alternate: true,
+            loop: true,
+            ease: 'inOutSine',
+          })
+        }
+
+        if (isStorm) {
+          animate('[data-anime="enel-drums"]', {
+            scale: [0.96, 1.04],
+            opacity: [0.45, 0.88],
+            duration: 1800,
             alternate: true,
             loop: true,
             ease: 'inOutSine',
           })
 
-        animate('[data-anime="sun-rotate"]', {
-          rotate: [0, 360],
-          duration: 48000,
-          loop: true,
-          ease: 'linear',
-        })
-      }
+          createTimeline({ loop: true, defaults: { duration: 110 } })
+            .add('[data-anime="bolt"]', { opacity: [0, 1] }, 1800)
+            .add('[data-anime="flash"]', { opacity: [0, 0.5] }, '<')
+            .add('[data-anime="bolt"]', { opacity: [1, 0.15] })
+            .add('[data-anime="flash"]', { opacity: [0.5, 0.1] }, '<')
+            .add('[data-anime="bolt"]', { opacity: [0.15, 1] })
+            .add('[data-anime="flash"]', { opacity: [0.1, 0.62] }, '<')
+            .add('[data-anime="bolt"]', { opacity: [1, 0], duration: 380 })
+            .add('[data-anime="flash"]', { opacity: [0.62, 0], duration: 420 }, '<')
+            .add('[data-anime="bolt"]', { opacity: 0, duration: 2400 })
+        }
 
-      if (showMoon) {
-        animate('[data-anime="moon"]', {
-          scale: [0.75, 1],
-          opacity: [0, 1],
-          duration: 900,
-          ease: 'outBack(1.4)',
-        })
-
-        animate('[data-anime="cross-star"]', {
-          rotate: [-25, 25],
-          scale: [0.75, 1.25],
-          duration: 2800,
-          delay: stagger(140, { from: 'center' }),
-          alternate: true,
+        animate('[data-anime="wind-spiral"]', {
+          translateX: [-240, viewWidth + 240],
+          opacity: [0, 0.55, 0],
+          duration: isStorm ? 14000 : 24000,
+          delay: stagger(6500),
           loop: true,
           ease: 'inOutSine',
         })
-      }
-
-      if (isRain) {
-        animate('[data-anime="rain-tempo"]', {
-          translateY: [-6, 6],
-          scale: [0.95, 1.04],
-          duration: 2800,
-          alternate: true,
-          loop: true,
-          ease: 'inOutSine',
-        })
-      }
-
-      if (isStorm) {
-        animate('[data-anime="enel-drums"]', {
-          scale: [0.96, 1.04],
-          opacity: [0.45, 0.88],
-          duration: 1800,
-          alternate: true,
-          loop: true,
-          ease: 'inOutSine',
-        })
-
-        createTimeline({ loop: true, defaults: { duration: 110 } })
-          .add('[data-anime="bolt"]', { opacity: [0, 1] }, 1800)
-          .add('[data-anime="flash"]', { opacity: [0, 0.5] }, '<')
-          .add('[data-anime="bolt"]', { opacity: [1, 0.15] })
-          .add('[data-anime="flash"]', { opacity: [0.5, 0.1] }, '<')
-          .add('[data-anime="bolt"]', { opacity: [0.15, 1] })
-          .add('[data-anime="flash"]', { opacity: [0.1, 0.62] }, '<')
-          .add('[data-anime="bolt"]', { opacity: [1, 0], duration: 380 })
-          .add('[data-anime="flash"]', { opacity: [0.62, 0], duration: 420 }, '<')
-          .add('[data-anime="bolt"]', { opacity: 0, duration: 2400 })
-      }
-
-      animate('[data-anime="wind-spiral"]', {
-        translateX: ['-24vw', '122vw'],
-        opacity: [0, 0.78, 0],
-        duration: isStorm ? 2400 : 4800,
-        delay: stagger(1400),
-        loop: true,
-        ease: 'inOutQuad',
       })
-    })
+    }
 
-    return () => scope.revert()
+    runSkyAnimations()
+    window.addEventListener('resize', runSkyAnimations, { passive: true })
+
+    return () => {
+      window.removeEventListener('resize', runSkyAnimations)
+      scope?.revert()
+    }
   }, [showSun, showMoon, isRain, isStorm, isNight, effect, theme])
 
   const stageClass = [
@@ -425,31 +465,34 @@ export default function BubbleBackground({ effect = 'cloudy', theme = 'day' }) {
         {isStorm ? <EnelThunderDrums /> : null}
       </div>
 
-      {clouds.map((cloud) => (
+      {SKY_CLOUDS.map((cloud) => (
         <div
           key={cloud.id}
-          data-anime="cloud"
+          data-anime="cloud-drift"
+          data-cloud-id={cloud.id}
           className={styles.cloudWrap}
           style={{
             top: cloud.top,
+            left: `${Math.round(cloud.progress * 82)}%`,
             opacity:
               isSun && !isNight
                 ? cloud.opacity * 0.72
                 : isStorm
-                  ? Math.min(cloud.opacity * 1.1, 0.92)
+                  ? Math.min(cloud.opacity * 1.55, 0.72)
                   : isNight
-                    ? cloud.opacity * 0.6
+                    ? cloud.opacity * 0.8
                     : cloud.opacity,
-            animationDuration: isStorm ? `${parseInt(cloud.duration, 10) * 0.6}s` : cloud.duration,
-            animationDelay: cloud.delay,
           }}
         >
-          <AnimeCloud
-            className={`${styles.cloud} ${
-              isStorm ? styles.cloudStorm : isRain ? styles.cloudRain : isIce ? styles.cloudIce : ''
-            }`}
-            style={{ ['--scale']: cloud.scale }}
-          />
+          <div data-anime="cloud-bob">
+            <AnimeCloud
+              variant={cloud.variant}
+              className={`${styles.cloud} ${
+                isStorm ? styles.cloudStorm : isRain ? styles.cloudRain : isIce ? styles.cloudIce : ''
+              }`}
+              style={{ ['--scale']: cloud.scale }}
+            />
+          </div>
         </div>
       ))}
 
@@ -519,9 +562,8 @@ export default function BubbleBackground({ effect = 'cloudy', theme = 'day' }) {
       ) : null}
 
       <div className={styles.windLayer}>
-        <WindSpiral className={styles.windSpiral} style={{ top: '22%' }} />
-        <WindSpiral className={styles.windSpiral} style={{ top: '50%' }} />
-        <WindSpiral className={styles.windSpiral} style={{ top: '76%' }} />
+        <WindSpiral className={styles.windSpiral} style={{ top: '20%' }} />
+        <WindSpiral className={styles.windSpiral} style={{ top: '48%' }} />
       </div>
     </div>
   )

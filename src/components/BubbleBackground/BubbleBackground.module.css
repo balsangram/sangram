@@ -396,31 +396,29 @@
 /* Cel-Shaded Anime Clouds */
 .cloudWrap {
   position: absolute;
-  left: -38%;
-  animation-name: cloudFloat;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
+  will-change: transform;
 }
 
 .cloud {
   display: block;
   width: 240px;
-  height: 100px;
+  height: 92px;
   transform: scale(var(--scale, 1));
+  filter: blur(0.4px);
 }
 
 .cloudShadow {
-  fill: rgba(164, 194, 228, 0.65);
+  fill: rgba(164, 194, 228, 0.42);
   transition: fill 0.6s ease;
 }
 
 .cloudMid {
-  fill: rgba(235, 245, 255, 0.92);
+  fill: rgba(240, 248, 255, 0.78);
   transition: fill 0.6s ease;
 }
 
 .cloudHighlight {
-  fill: rgba(255, 255, 255, 0.98);
+  fill: rgba(255, 255, 255, 0.88);
   transition: fill 0.6s ease;
 }
 
@@ -650,16 +648,6 @@
   stroke: rgba(45, 212, 191, 0.48);
 }
 
-@keyframes cloudFloat {
-  from {
-    translate: 0 0;
-  }
-
-  to {
-    translate: 155vw 0;
-  }
-}
-
 @keyframes starTwinkle {
 
   0%,
@@ -772,7 +760,6 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-  .cloudWrap,
   .blob,
   .star,
   .shootingStar,
