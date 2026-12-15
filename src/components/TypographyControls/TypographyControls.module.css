@@ -460,6 +460,7 @@
   border: 1.5px solid var(--wanted-rule);
   background: var(--wanted-card);
   scrollbar-width: thin;
+  animation: dropdownReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .dropdownStatus {
@@ -517,12 +518,24 @@
 @keyframes posterUnfurl {
   from {
     opacity: 0;
-    transform: translateX(8px) scale(0.97);
+    transform: translateX(10px) scale(0.96);
   }
 
   to {
     opacity: 1;
     transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes dropdownReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -575,6 +588,7 @@
 
   .menu,
   .popup,
+  .dropdownList,
   .liveDot,
   .dialIcon {
     animation: none;

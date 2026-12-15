@@ -212,3 +212,62 @@ export function AnchorUpIcon({ size = 18, className = '' }) {
   )
 }
 
+export function CrossedHammersIcon({ size = 19, className = '' }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      <g transform="rotate(42 12 12)">
+        <rect
+          x="10.9"
+          y="7.4"
+          width="2.2"
+          height="12.6"
+          rx="1"
+          fill="#d97706"
+          stroke="currentColor"
+          strokeWidth="1.2"
+        />
+        <rect
+          x="6.8"
+          y="4.2"
+          width="10.4"
+          height="4.2"
+          rx="1.2"
+          fill="#e2e8f0"
+          stroke="currentColor"
+          strokeWidth="1.35"
+        />
+      </g>
+      <g transform="rotate(-42 12 12)">
+        <rect
+          x="10.9"
+          y="7.4"
+          width="2.2"
+          height="12.6"
+          rx="1"
+          fill="#f59e0b"
+          stroke="currentColor"
+          strokeWidth="1.2"
+        />
+        <rect
+          x="6.8"
+          y="4.2"
+          width="10.4"
+          height="4.2"
+          rx="1.2"
+          fill="#f8fafc"
+          stroke="currentColor"
+          strokeWidth="1.35"
+        />
+        <path d="M8.5 5.4 H13" stroke="#94a3b8" strokeWidth="0.9" strokeLinecap="round" />
+      </g>
+    </svg>
+  )
+}
+

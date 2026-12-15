@@ -11,7 +11,7 @@
 
 .inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   gap: var(--spacing-lg);
   justify-items: start;
@@ -40,288 +40,195 @@
 .skylineWrap {
   position: absolute;
   inset: auto 0 0 0;
-  height: 112px;
+  height: 128px;
   pointer-events: none;
+  overflow: hidden;
   z-index: 0;
 }
 
-.skyline {
-  width: 100%;
+.waveTrack {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 200%;
   height: 100%;
-  display: block;
-}
-
-.waveFrontOverlay {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-}
-
-.shipTrack {
-  position: absolute;
-  left: 0;
-  bottom: 4px;
-  z-index: 2;
-  width: 112px;
-  height: 78px;
   will-change: transform;
 }
 
-.distantShip {
+.waveTrackBack {
   z-index: 1;
-  opacity: 0.78;
+  animation: waveScrollLeft 20s linear infinite;
 }
 
-.shipSvg {
+.waveTrackMid {
+  z-index: 2;
+  animation: waveScrollRight 14s linear infinite;
+}
+
+.waveTrackFront {
+  z-index: 4;
+  animation: waveScrollLeft 10s linear infinite;
+}
+
+.seaDanger .waveTrackBack {
+  animation-duration: 12s;
+}
+
+.seaDanger .waveTrackMid {
+  animation-duration: 8.5s;
+}
+
+.seaDanger .waveTrackFront {
+  animation-duration: 6s;
+}
+
+.seaStorm .waveTrackBack {
+  animation-duration: 7.5s;
+}
+
+.seaStorm .waveTrackMid {
+  animation-duration: 5.2s;
+}
+
+.seaStorm .waveTrackFront {
+  animation-duration: 3.8s;
+}
+
+.waveSvg {
   width: 100%;
   height: 100%;
   display: block;
   overflow: visible;
-  filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.2));
+  will-change: transform;
 }
 
-.bird {
-  fill: none;
-  stroke: rgba(30, 58, 98, 0.55);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
-
-.firefly {
-  fill: rgba(253, 224, 71, 0.75);
-  opacity: 0;
-}
-
-/* Going Merry / Straw Hat Ship */
-.shipHull {
-  fill: #78350f;
-  stroke: #1e293b;
-  stroke-width: 1.5;
-}
-
-.shipFigurehead {
-  fill: #fef3c7;
-  stroke: #1e293b;
-  stroke-width: 1.3;
-}
-
-.shipTrim {
-  fill: none;
-  stroke: #fbbf24;
-  stroke-width: 1.4;
-}
-
-.shipRigging {
-  fill: none;
-  stroke: rgba(30, 41, 59, 0.45);
-  stroke-width: 1;
-}
-
-.shipMast {
-  stroke: #451a03;
-  stroke-width: 2;
-}
-
-.shipSail {
-  fill: #fffbeb;
-  stroke: #1e293b;
-  stroke-width: 1.3;
-}
-
-.shipSailStripe {
-  fill: none;
-  stroke: var(--hero-name);
-  stroke-width: 2.2;
-}
-
-.shipFlag {
-  fill: var(--hero-name);
-}
-
-/* Rival, Sunny, Marine & Crimson Fleet Variants */
-.rivalHull {
-  fill: #1e293b;
-  stroke: #0f172a;
-  stroke-width: 1.5;
-}
-
-.rivalSail {
-  fill: #cbd5e1;
-  stroke: #1e293b;
-  stroke-width: 1.3;
-}
-
-.rivalFlag {
-  fill: #0f172a;
-}
-
-.sunnyHull {
-  fill: #9a3412;
-  stroke: #1e293b;
-  stroke-width: 1.5;
-}
-
-.sunnyFlag {
-  fill: #f59e0b;
-}
-
-.marineHull {
-  fill: #334155;
-  stroke: #0f172a;
-  stroke-width: 1.4;
-}
-
-.marineSail {
-  fill: #f8fafc;
-  stroke: #1e3a8a;
-  stroke-width: 1.2;
-}
-
-.marineFlag {
-  fill: #2563eb;
-}
-
-.crimsonHull {
-  fill: #450a0a;
-  stroke: #1e293b;
-  stroke-width: 1.4;
-}
-
-.crimsonSail {
-  fill: #fecaca;
-  stroke: #7f1d1d;
-  stroke-width: 1.2;
-}
-
-/* Battle & Storm FX */
-.cannonFlash {
-  fill: #fde047;
-  opacity: 0;
-  filter: drop-shadow(0 0 8px #f97316);
-}
-
-.cannonball {
+.seaSparkleLayer {
   position: absolute;
-  left: 0;
-  bottom: 26px;
+  inset: 0;
   z-index: 3;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fde047, #ea580c 60%, #111827 100%);
-  box-shadow: 0 0 10px rgba(249, 115, 22, 0.85);
-  opacity: 0;
+  pointer-events: none;
 }
 
-.impactBurst {
+.seaGlint {
   position: absolute;
-  left: 0;
-  bottom: 18px;
-  z-index: 3;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fef08a 0%, #f97316 55%, transparent 80%);
-  opacity: 0;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.95), rgba(125, 211, 252, 0.65));
+  box-shadow: 0 0 10px rgba(125, 211, 252, 0.55);
 }
 
-.stormBolt {
-  position: absolute;
-  left: 44vw;
-  bottom: 24px;
-  z-index: 3;
-  width: 54px;
-  height: 92px;
-  opacity: 0;
-  filter: drop-shadow(0 0 14px rgba(125, 211, 252, 0.95));
-}
-
-.stormBoltFill {
-  fill: #fef08a;
-  stroke: #ffffff;
-  stroke-width: 2;
-}
-
-.seaStorm .impactBurst {
-  left: 45vw;
-  bottom: 20px;
-}
-
-/* Ocean Waves */
+/* Ocean Waves & Foam Crests */
 .harborWaveBack {
-  fill: rgba(14, 165, 233, 0.22);
+  fill: rgba(56, 189, 248, 0.22);
+  transition: fill 0.6s ease;
+}
+
+.harborWaveMid {
+  fill: rgba(14, 165, 233, 0.3);
   transition: fill 0.6s ease;
 }
 
 .harborWave {
-  fill: rgba(2, 132, 199, 0.36);
+  fill: rgba(2, 132, 199, 0.42);
   transition: fill 0.6s ease;
+}
+
+.waveFoamSoft {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 1.5;
+}
+
+.waveFoamMid {
+  fill: none;
+  stroke: rgba(224, 242, 254, 0.55);
+  stroke-width: 1.8;
+}
+
+.waveFoamFront {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.72);
+  stroke-width: 2.2;
 }
 
 .seaDanger .harborWaveBack {
   fill: rgba(30, 64, 175, 0.32);
 }
 
+.seaDanger .harborWaveMid {
+  fill: rgba(14, 116, 144, 0.4);
+}
+
 .seaDanger .harborWave {
-  fill: rgba(15, 118, 110, 0.45);
+  fill: rgba(15, 118, 110, 0.5);
 }
 
 .seaStorm .harborWaveBack {
-  fill: rgba(15, 23, 42, 0.62);
+  fill: rgba(15, 23, 42, 0.6);
+}
+
+.seaStorm .harborWaveMid {
+  fill: rgba(30, 58, 138, 0.48);
 }
 
 .seaStorm .harborWave {
-  fill: rgba(30, 58, 138, 0.56);
-}
-
-:global([data-theme='evening']) .bird {
-  stroke: rgba(88, 38, 42, 0.65);
+  fill: rgba(30, 64, 175, 0.58);
 }
 
 :global([data-theme='evening']) .harborWaveBack {
   fill: rgba(251, 146, 60, 0.24);
 }
 
+:global([data-theme='evening']) .harborWaveMid {
+  fill: rgba(249, 115, 22, 0.32);
+}
+
 :global([data-theme='evening']) .harborWave {
-  fill: rgba(234, 88, 12, 0.34);
+  fill: rgba(234, 88, 12, 0.4);
 }
 
-:global([data-theme='night']) .bird {
-  opacity: 0;
+:global([data-theme='evening']) .waveFoamMid,
+:global([data-theme='evening']) .waveFoamFront {
+  stroke: rgba(254, 243, 199, 0.72);
 }
 
-:global([data-theme='night']) .firefly {
-  opacity: 0.9;
-}
-
-:global([data-theme='night']) .shipRigging {
-  stroke: rgba(148, 163, 184, 0.45);
+:global([data-theme='evening']) .seaGlint {
+  background: radial-gradient(circle at 35% 35%, #fffbeb, rgba(251, 191, 36, 0.7));
+  box-shadow: 0 0 10px rgba(251, 146, 60, 0.6);
 }
 
 :global([data-theme='night']) .harborWaveBack {
-  fill: rgba(30, 58, 138, 0.46);
+  fill: rgba(30, 58, 138, 0.44);
+}
+
+:global([data-theme='night']) .harborWaveMid {
+  fill: rgba(14, 116, 144, 0.38);
 }
 
 :global([data-theme='night']) .harborWave {
-  fill: rgba(56, 189, 248, 0.32);
+  fill: rgba(56, 189, 248, 0.34);
 }
 
-:global([data-theme='night']) .shipHull {
-  fill: #1f1712;
-  stroke: rgba(125, 211, 252, 0.5);
+:global([data-theme='night']) .waveFoamFront {
+  stroke: rgba(186, 230, 253, 0.65);
 }
 
-:global([data-theme='night']) .shipSail {
-  fill: rgba(224, 242, 254, 0.85);
+@keyframes waveScrollLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-:global([data-theme='night']) .rivalHull {
-  fill: #0b1120;
-  stroke: rgba(248, 113, 113, 0.55);
-}
+@keyframes waveScrollRight {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
 
-:global([data-theme='night']) .rivalSail {
-  fill: rgba(148, 163, 184, 0.72);
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @media (max-width: 640px) {
@@ -330,11 +237,15 @@
   }
 
   .skylineWrap {
-    height: 90px;
+    height: 98px;
   }
+}
 
-  .shipTrack {
-    width: 84px;
-    height: 60px;
+@media (prefers-reduced-motion: reduce) {
+
+  .waveTrackBack,
+  .waveTrackMid,
+  .waveTrackFront {
+    animation: none;
   }
 }
