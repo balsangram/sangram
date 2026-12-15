@@ -152,6 +152,8 @@ export default function GameCard({ open, onClose }) {
 
   useEffect(() => {
     if (!open) return undefined
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
         event.preventDefault()
@@ -159,7 +161,10 @@ export default function GameCard({ open, onClose }) {
       }
     }
     document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      document.removeEventListener('keydown', onKeyDown)
+    }
   }, [open, onClose])
 
   const handleSelectGameCard = (gameId) => {

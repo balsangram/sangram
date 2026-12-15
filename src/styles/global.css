@@ -14,6 +14,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--nav-height);
   font-size: calc(16px * var(--font-scale, 1));
+  overflow-x: clip;
 }
 
 body {
@@ -22,7 +23,7 @@ body {
   line-height: 1.65;
   color: var(--secondary);
   background: var(--background);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   transition:

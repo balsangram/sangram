@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { animate, stagger } from 'animejs'
 import {
   ChevronDown,
   MapPin,
@@ -9,6 +10,7 @@ import {
   Sun,
   Sunset,
   Type,
+  X,
 } from 'lucide-react'
 import AppLauncher from '../AppLauncher/AppLauncher'
 import CompressCard from '../CompressCard/CompressCard'
@@ -21,6 +23,7 @@ import {
   GamePadIcon,
   LogPoseIcon,
   SkyCloudIcon,
+  StrawHatIcon,
   SunPiratesIcon,
 } from '../OnePieceIcons/OnePieceIcons'
 import { CITY_PRESETS, searchWeatherCities } from '../../hooks/useWeather'
@@ -94,6 +97,13 @@ function CityDropdown({ weatherState }) {
   const comboRef = useRef(null)
   const listRef = useRef(null)
   const listboxId = useId()
+
+  useEffect(() => {
+    const onScroll = () => setHasTopBtn(window.scrollY > 320)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     const onPointerDown = (event) => {
@@ -355,10 +365,13 @@ export default function TypographyControls({ timeState, weatherState }) {
   const [scale, setScale] = useState(DEFAULT_FONT_SCALE)
   const [colorId, setColorId] = useState(DEFAULT_COLOR_ID)
   const [openMenu, setOpenMenu] = useState(null)
+  const [mobileRailOpen, setMobileRailOpen] = useState(false)
+  const [hasTopBtn, setHasTopBtn] = useState(false)
   const [launcherOpen, setLauncherOpen] = useState(false)
   const [compressOpen, setCompressOpen] = useState(false)
   const [gameOpen, setGameOpen] = useState(false)
   const panelRef = useRef(null)
+  const railRef = useRef(null)
 
   const closeLauncher = useCallback(() => setLauncherOpen(false), [])
   const closeCompress = useCallback(() => setCompressOpen(false), [])
@@ -378,15 +391,28 @@ export default function TypographyControls({ timeState, weatherState }) {
   }
 
   useEffect(() => {
+    const onScroll = () => setHasTopBtn(window.scrollY > 320)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
     const onPointerDown = (event) => {
       if (!panelRef.current?.contains(event.target)) {
         setOpenMenu(null)
+        setMobileRailOpen(false)
       }
     }
     const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setOpenMenu(null)
+        setMobileRailOpen(false)
+      }
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
         setOpenMenu(null)
+        setMobileRailOpen(false)
         setCompressOpen(false)
         setGameOpen(false)
         setLauncherOpen((value) => !value)
@@ -399,6 +425,39 @@ export default function TypographyControls({ timeState, weatherState }) {
       document.removeEventListener('keydown', onKeyDown)
     }
   }, [])
+
+  useEffect(() => {
+    const railNode = railRef.current
+    if (!railNode) return undefined
+
+    const clearInline = () => {
+      Array.from(railNode.children).forEach((child) => {
+        child.style.opacity = ''
+        child.style.transform = ''
+      })
+    }
+
+    const mq = window.matchMedia('(max-width: 640px)')
+    const onMqChange = () => {
+      if (!mq.matches) clearInline()
+    }
+    mq.addEventListener('change', onMqChange)
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (mq.matches && mobileRailOpen && !reduceMotion) {
+      const items = Array.from(railNode.children)
+      animate(items, {
+        opacity: [0, 1],
+        translateX: [22, 0],
+        scale: [0.65, 1],
+        duration: 360,
+        delay: stagger(38, { from: 'last' }),
+        ease: 'outBack(1.45)',
+      })
+    }
+
+    return () => mq.removeEventListener('change', onMqChange)
+  }, [mobileRailOpen])
 
   const toggleMenu = (menuName) => {
     setOpenMenu((current) => (current === menuName ? null : menuName))
@@ -416,8 +475,15 @@ export default function TypographyControls({ timeState, weatherState }) {
   const WeatherIcon = WEATHER_ICONS[weatherState?.weather?.effect] || SkyCloudIcon
 
   return (
-    <div className={styles.panel} ref={panelRef}>
-      <div className={styles.group}>
+    <div
+      className={`${styles.panel} ${hasTopBtn ? styles.panelRaised : ''}`}
+      ref={panelRef}
+    >
+      <div
+        ref={railRef}
+        className={`${styles.railItems} ${mobileRailOpen ? styles.railOpen : ''}`}
+      >
+        <div className={styles.group}>
         <button
           type="button"
           className={`${styles.iconBtn} ${openMenu === 'font' ? styles.active : ''}`}
@@ -518,6 +584,7 @@ export default function TypographyControls({ timeState, weatherState }) {
         onClick={() => {
           setOpenMenu(null)
           setGameOpen(false)
+          setMobileRailOpen(false)
           setCompressOpen((value) => !value)
         }}
       >
@@ -533,10 +600,26 @@ export default function TypographyControls({ timeState, weatherState }) {
         onClick={() => {
           setOpenMenu(null)
           setCompressOpen(false)
+          setMobileRailOpen(false)
           setGameOpen((value) => !value)
         }}
       >
         <GamePadIcon size={19} />
+      </button>
+      </div>
+
+      <button
+        type="button"
+        className={`${styles.iconBtn} ${styles.mobileToggleBtn} ${mobileRailOpen ? styles.active : ''}`}
+        aria-label={mobileRailOpen ? 'Close quick tools' : 'Open quick tools'}
+        aria-expanded={mobileRailOpen}
+        title="Quick Tools"
+        onClick={() => {
+          if (mobileRailOpen) setOpenMenu(null)
+          setMobileRailOpen((open) => !open)
+        }}
+      >
+        {mobileRailOpen ? <X size={18} strokeWidth={2.2} /> : <StrawHatIcon size={19} />}
       </button>
 
       <AppLauncher

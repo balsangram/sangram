@@ -2,6 +2,7 @@
   position: relative;
   z-index: var(--z-content);
   min-height: calc(100svh - var(--nav-height));
+  overflow: clip;
   display: flex;
   align-items: center;
   padding: var(--spacing-2xl) 0 var(--spacing-3xl);

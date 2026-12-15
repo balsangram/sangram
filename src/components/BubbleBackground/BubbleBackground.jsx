@@ -223,7 +223,9 @@ export default function BubbleBackground({ effect = 'cloudy', theme = 'day' }) {
       rafId = 0
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight
       const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0
+      const skyFade = Math.min(1, Math.max(0, window.scrollY / 220))
       stageNode.style.setProperty('--scroll-p', ratio.toFixed(4))
+      stageNode.style.setProperty('--sky-fade', skyFade.toFixed(4))
     }
 
     const onScroll = () => {
@@ -439,7 +441,7 @@ export default function BubbleBackground({ effect = 'cloudy', theme = 'day' }) {
         ) : null}
 
         {showSun ? (
-          <>
+          <div className={styles.sunScrollFade}>
             <div className={`${styles.sunBeams} ${isEvening ? styles.sunBeamsEvening : ''}`} />
             <div
               data-anime="sun"
@@ -451,7 +453,7 @@ export default function BubbleBackground({ effect = 'cloudy', theme = 'day' }) {
               </div>
               <div data-anime="flare" className={styles.lensFlare} />
             </div>
-          </>
+          </div>
         ) : null}
 
         {showMoon ? (

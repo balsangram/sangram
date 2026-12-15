@@ -262,6 +262,15 @@
       transparent 68deg);
 }
 
+.sunScrollFade {
+  position: absolute;
+  inset: 0;
+  opacity: calc(1 - var(--sky-fade, 0) * 0.78);
+  transition: opacity 0.16s linear;
+  will-change: opacity;
+  pointer-events: none;
+}
+
 .sunRig {
   position: absolute;
   top: 4rem;

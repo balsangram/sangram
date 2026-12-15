@@ -17,8 +17,8 @@ export default function ProjectCard({ project, index = 0 }) {
         <p data-reveal className={styles.description}>{project.description}</p>
 
         <ul data-reveal className={styles.metrics}>
-          {project.metrics.map((metric) => (
-            <li key={metric.label}>
+          {project.metrics.map((metric, metricIndex) => (
+            <li key={`${metric.label}-${metric.value}-${metricIndex}`}>
               <strong>{metric.value}</strong>
               <span>{metric.label}</span>
             </li>
